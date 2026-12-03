@@ -8,6 +8,30 @@ import { QuoteCTA } from '@/components/home/QuoteCTA'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 import { FaqSection } from '@/components/ui/FaqSection'
 import { AnswerBlock } from '@/components/ui/AnswerBlock'
+import { RelatedLinks } from '@/components/ui/RelatedLinks'
+
+const hubLinks = [
+  {
+    href: '/wooden-pallets-sri-lanka',
+    title: 'Wooden Pallets Sri Lanka',
+    description: 'ISPM 15 wooden pallets delivered island-wide — EPZs, ports, industrial estates and tea regions.',
+  },
+  {
+    href: '/pallet-supplier-sri-lanka',
+    title: 'Pallet Supplier Sri Lanka',
+    description: 'Recurring wholesale pallet supply for factories, warehouses and exporters, any quantity.',
+  },
+  {
+    href: '/export-pallet-manufacturer-sri-lanka',
+    title: 'Export Pallets Sri Lanka',
+    description: 'Heat-treated, IPPC-stamped export pallets with an NPQS treatment certificate for every order.',
+  },
+  {
+    href: '/heat-treated-pallets',
+    title: 'Heat Treated Pallets',
+    description: 'ISPM 15 heat treatment to 56°C core for 30 minutes, done on site in Kochchikade.',
+  },
+]
 
 const homeFaqs = [
   {
@@ -175,6 +199,11 @@ export default function HomePage() {
       <WhyCeyPall />
       <ProductsOverview />
       <ClientsStrip />
+      <RelatedLinks
+        links={hubLinks}
+        eyebrow="Pallets across Sri Lanka"
+        title="Wooden pallet manufacturer and supplier for all of Sri Lanka"
+      />
       <FaqSection faqs={homeFaqs} className="section-padding cream-texture" />
       <QuoteCTA />
     </>

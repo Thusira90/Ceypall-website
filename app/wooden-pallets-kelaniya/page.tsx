@@ -24,14 +24,13 @@ export const metadata: Metadata = {
 
 const localBusinessJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': 'https://www.ceypall.com/#business',
-  name: 'CeyPall (Pvt) Ltd',
+  '@type': 'Service',
+  '@id': 'https://www.ceypall.com/wooden-pallets-kelaniya#service',
+  name: 'ISPM 15 wooden pallet supply — Kelaniya',
+  serviceType: 'Wooden pallet manufacturing and supply',
+  provider: { '@id': 'https://www.ceypall.com/#local-business' },
   description: 'ISPM 15 wooden pallet manufacturer serving factories, exporters and warehouses in Kelaniya, Kiribathgoda and along the Kandy Road (A1) belt.',
   url: 'https://www.ceypall.com/wooden-pallets-kelaniya',
-  telephone: '+94714711417',
-  email: 'office@ceypall.com',
-  address: { '@type': 'PostalAddress', streetAddress: '1088, Colombo Road, Daluwakotuwa', addressLocality: 'Kochchikade', postalCode: '11540', addressCountry: 'LK' },
   areaServed: [
     { '@type': 'City', name: 'Kelaniya' },
     { '@type': 'City', name: 'Kiribathgoda' },

@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 
 export const metadata: Metadata = {
-  title: 'Export Pallet Manufacturer Sri Lanka | ISPM 15 Certified',
+  title: 'Export Pallets Sri Lanka | ISPM 15 Export Pallet Manufacturer',
   description:
     'CeyPall is Sri Lanka\'s dedicated export pallet manufacturer — ISPM 15 certified, IPPC-stamped heat treated pallets for tea, apparel, coconut, and rubber.',
   twitter: {
