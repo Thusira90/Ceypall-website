@@ -80,16 +80,10 @@ const nextConfig = {
         destination: '/img-4627.png',
         permanent: true,
       },
-      {
-        source: '/OPENGIMAGE.jpg',
-        destination: '/opengimage.jpg',
-        permanent: true,
-      },
-      {
-        source: '/Storage.png',
-        destination: '/storage.png',
-        permanent: true,
-      },
+      // NOTE: no redirects for case-only renames (OPENGIMAGE.jpg, Storage.png).
+      // Vercel matches redirect sources case-insensitively, so such a rule also
+      // matches its own lowercase destination and loops forever (308 → itself),
+      // breaking the image site-wide.
       {
         source: '/ispm15-pallets-sri-lanka',
         destination: '/heat-treated-pallets',
