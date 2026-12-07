@@ -37,21 +37,14 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': 'https://www.ceypall.com/#business',
-  name: 'CeyPall (Pvt) Ltd — Island-Wide Pallet Delivery Sri Lanka',
+  '@type': 'Service',
+  '@id': 'https://www.ceypall.com/wooden-pallets-sri-lanka#service',
+  name: 'Island-wide wooden pallet supply — Sri Lanka',
+  serviceType: 'Wooden pallet manufacturing and supply',
+  provider: { '@id': 'https://www.ceypall.com/#local-business' },
   description:
     'CeyPall delivers ISPM 15 certified, IPPC-stamped heat treated wooden pallets to all BOI Export Processing Zones, industrial estates, port hubs, and tea regions across Sri Lanka. Manufactured at Kochchikade.',
   url: 'https://www.ceypall.com/wooden-pallets-sri-lanka',
-  telephone: '+94714711417',
-  email: 'office@ceypall.com',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '1088, Colombo Road, Daluwakotuwa',
-    addressLocality: 'Kochchikade',
-    postalCode: '11540',
-    addressCountry: 'LK',
-  },
   areaServed: { '@type': 'Country', name: 'Sri Lanka' },
 }
 

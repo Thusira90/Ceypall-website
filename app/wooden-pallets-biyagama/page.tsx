@@ -24,14 +24,13 @@ export const metadata: Metadata = {
 
 const localBusinessJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': 'https://www.ceypall.com/#business',
-  name: 'CeyPall (Pvt) Ltd',
+  '@type': 'Service',
+  '@id': 'https://www.ceypall.com/wooden-pallets-biyagama#service',
+  name: 'ISPM 15 wooden pallet supply — Biyagama',
+  serviceType: 'Wooden pallet manufacturing and supply',
+  provider: { '@id': 'https://www.ceypall.com/#local-business' },
   description: 'ISPM 15 wooden pallet manufacturer serving the Biyagama Export Processing Zone and Gampaha industrial estates.',
   url: 'https://www.ceypall.com/wooden-pallets-biyagama',
-  telephone: '+94714711417',
-  email: 'office@ceypall.com',
-  address: { '@type': 'PostalAddress', streetAddress: '1088, Colombo Road, Daluwakotuwa', addressLocality: 'Kochchikade', postalCode: '11540', addressCountry: 'LK' },
   areaServed: [
     { '@type': 'City', name: 'Biyagama' },
     { '@type': 'Place', name: 'Biyagama Export Processing Zone' },
