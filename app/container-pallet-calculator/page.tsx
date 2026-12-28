@@ -9,16 +9,16 @@ import Link from 'next/link'
 // Single-layer floor capacity by pallet size — rendered as static HTML (below)
 // so answer engines can read the numbers without executing the calculator.
 const capacityRows = [
-  { size: 'Standard export — 1200 × 1000 mm', c20: '10', c40: '20–21' },
-  { size: 'Euro — 1200 × 800 mm', c20: '11', c40: '23–24' },
+  { size: 'Standard export — 1200 × 1000 mm', c20: '9', c40: '20' },
+  { size: 'Euro — 1200 × 800 mm', c20: '11', c40: '23' },
   { size: 'Asia-Pacific — 1100 × 1100 mm', c20: '10', c40: '20' },
-  { size: 'North American — 1219 × 1016 mm', c20: '10', c40: '20' },
+  { size: 'North American — 1219 × 1016 mm', c20: '9', c40: '20' },
 ]
 
 export const metadata: Metadata = {
   title: 'Pallets per Container: 20ft, 40ft & 40HC Calculator',
   description:
-    'How many pallets fit in a container? 10–11 in a 20ft, 20–24 in a 40ft. Free calculator for Standard, Euro and US pallet sizes with an instant floor plan.',
+    'How many pallets fit in a container? 9–11 in a 20ft, 20–23 in a 40ft. Free calculator for Standard, Euro and US pallet sizes with an instant floor plan.',
   alternates: {
     canonical: 'https://www.ceypall.com/container-pallet-calculator',
   },
@@ -63,7 +63,7 @@ const faqJsonLd = {
       name: 'How many pallets fit in a 20ft container?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'A standard 20ft container (5.9m x 2.35m internal) fits approximately 10 pallets of 1200 x 1000 mm, or 11 Euro pallets (1200 x 800 mm) on a single layer. The exact count depends on pallet dimensions and orientation.',
+        text: 'A standard 20ft container (5.9m x 2.35m internal) fits 9 pallets of 1200 x 1000 mm, or 11 Euro pallets (1200 x 800 mm) on a single layer, allowing 50 mm loading clearance. The exact count depends on pallet dimensions and orientation.',
       },
     },
     {
@@ -71,7 +71,7 @@ const faqJsonLd = {
       name: 'How many pallets fit in a 40ft container?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'A standard 40ft container (12.0m x 2.35m internal) fits approximately 20-21 pallets of 1200 x 1000 mm, or 23-24 Euro pallets (1200 x 800 mm) on a single layer.',
+        text: 'A standard 40ft container (12.0m x 2.35m internal) fits 20 pallets of 1200 x 1000 mm, or 23 Euro pallets (1200 x 800 mm) on a single layer, allowing 50 mm loading clearance.',
       },
     },
     {
@@ -169,9 +169,9 @@ export default function ContainerPalletCalculatorPage() {
       <section className="section-padding cream-texture">
         <div className="container-content">
           <AnswerBlock question="In short: how many pallets fit in a container?">
-            A standard 20ft container fits about <strong>10 standard pallets</strong> (1200 × 1000 mm)
+            A standard 20ft container fits <strong>9 standard pallets</strong> (1200 × 1000 mm)
             or <strong>11 Euro pallets</strong> (1200 × 800 mm) on a single layer. A 40ft container fits
-            about <strong>20–21 standard pallets</strong> or <strong>23–24 Euro pallets</strong>. Stacking
+            <strong>20 standard pallets</strong> or <strong>23 Euro pallets</strong>. These counts allow 50 mm loading clearance. Stacking
             a second layer roughly doubles these figures where cargo height allows.
           </AnswerBlock>
           <FadeUp>
@@ -217,21 +217,21 @@ export default function ContainerPalletCalculatorPage() {
                 </table>
               </div>
               <p className="font-body text-xs text-charcoal/50 leading-relaxed mb-8">
-                Single-layer floor counts, based on standard internal container dimensions. Stacking a second layer roughly doubles these figures where cargo height allows. Use the calculator above for your exact pallet and cargo height.
+                Single-layer floor counts, based on standard internal container dimensions (20ft: 5,898 x 2,352 mm; 40ft: 12,032 x 2,352 mm) less 50 mm loading clearance on each side measurement. Stacking a second layer roughly doubles these figures where cargo height allows. Use the calculator above for your exact pallet and cargo height.
               </p>
 
               <h3 className="font-display text-lg font-semibold text-primary mt-8 mb-3">
                 20ft Container Pallet Capacity
               </h3>
               <p className="font-body text-sm text-charcoal/70 leading-relaxed mb-5">
-                A standard 20-foot container has internal dimensions of approximately 5.9m (length) x 2.35m (width) x 2.39m (height). On a single layer, it fits approximately 10 standard pallets (1200 x 1000 mm) or 11 Euro pallets (1200 x 800 mm).
+                A standard 20-foot container has internal dimensions of approximately 5.9m (length) x 2.35m (width) x 2.39m (height). On a single layer, it fits 9 standard pallets (1200 x 1000 mm) or 11 Euro pallets (1200 x 800 mm).
               </p>
 
               <h3 className="font-display text-lg font-semibold text-primary mt-8 mb-3">
                 40ft Container Pallet Capacity
               </h3>
               <p className="font-body text-sm text-charcoal/70 leading-relaxed mb-5">
-                A standard 40-foot container has internal dimensions of approximately 12.0m (length) x 2.35m (width) x 2.39m (height). On a single layer, it fits approximately 20 standard pallets (1200 x 1000 mm) or 23 Euro pallets (1200 x 800 mm).
+                A standard 40-foot container has internal dimensions of approximately 12.0m (length) x 2.35m (width) x 2.39m (height). On a single layer, it fits 20 standard pallets (1200 x 1000 mm) or 23 Euro pallets (1200 x 800 mm).
               </p>
 
               <h3 className="font-display text-lg font-semibold text-primary mt-8 mb-3">

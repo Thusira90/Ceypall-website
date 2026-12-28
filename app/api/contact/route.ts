@@ -60,7 +60,7 @@ const bodySchema = z.object({
   message: z.string().trim().max(4000).optional().or(z.literal('')),
   // Honeypot — legitimate users leave this empty. Bots that fill every field
   // trip the trap and we drop the request silently.
-  website: z.string().max(0).optional().or(z.literal('')),
+  website: z.string().max(500).optional().or(z.literal('')),
 })
 
 export async function POST(req: NextRequest) {
@@ -127,6 +127,13 @@ export async function POST(req: NextRequest) {
     email: escapeHtml(email),
     location: escapeHtml(location),
     message: escapeHtml(message),
+  }
+
+  const REQUIRED_SMTP_ENV = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'SMTP_FROM', 'SMTP_TO'] as const
+  const missingEnv = REQUIRED_SMTP_ENV.filter((k) => !process.env[k])
+  if (missingEnv.length > 0) {
+    console.error('[contact/route] missing SMTP env vars:', missingEnv.join(', '))
+    return NextResponse.json({ error: 'Failed to send email. Please try again.' }, { status: 500 })
   }
 
   const transporter = nodemailer.createTransport({

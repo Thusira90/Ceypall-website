@@ -38,10 +38,12 @@ const QUANTITY_VALUES = QUANTITY_BANDS.map((b) => b.value) as unknown as [
 ]
 
 const schema = z.object({
-  name: z.string().min(2, 'Please enter your name'),
+  name: z.string().trim().min(2, 'Please enter your name').max(120, 'Please keep your name under 120 characters'),
   phone: z
     .string()
+    .trim()
     .min(6, 'Please enter your phone number')
+    .max(40, 'Please enter a valid phone number')
     .regex(/^[\d+\s\-()]+$/, 'Please enter a valid phone number'),
   palletUse: z.enum(['export', 'storage', 'unsure'], {
     errorMap: () => ({ message: 'Please select a pallet use' }),
@@ -53,15 +55,19 @@ const schema = z.object({
     .enum([...INDUSTRIES] as unknown as [string, ...string[]])
     .optional()
     .or(z.literal('')),
-  company: z.string().optional(),
+  company: z.string().max(160, 'Please keep the company name under 160 characters').optional(),
   email: z
     .string()
     .email('Please enter a valid email address')
+    .max(200, 'Please enter a shorter email address')
     .optional()
     .or(z.literal('')),
-  location: z.string().optional(),
-  message: z.string().optional(),
-  website: z.string().max(0).optional(),
+  location: z.string().max(200, 'Please keep the location under 200 characters').optional(),
+  message: z.string().max(4000, 'Please keep your message under 4,000 characters').optional(),
+  // Honeypot: never validated here. If a browser autofills it, blocking the
+  // submit would leave a real visitor stuck with no message; the server
+  // drops filled honeypots instead.
+  website: z.string().optional(),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -407,7 +413,25 @@ export function ContactForm({ formLocation = 'contact', compact = false }: Conta
       </Button>
 
       {submitError && (
-        <p className="font-body text-sm text-red-500">{submitError}</p>
+        <div role="alert" className="font-body text-sm text-red-600 space-y-1">
+          <p>{submitError}</p>
+          <p className="text-charcoal/70">
+            You can also reach us directly on{' '}
+            <a
+              href="https://wa.me/94714711417?text=Hi%20CeyPall%2C%20I%20tried%20the%20quote%20form%20but%20it%20didn%27t%20send.%20I%20need%20a%20pallet%20quote."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent underline underline-offset-2"
+            >
+              WhatsApp
+            </a>{' '}
+            or by calling{' '}
+            <a href="tel:+94714711417" className="text-accent underline underline-offset-2">
+              071 471 1417
+            </a>
+            .
+          </p>
+        </div>
       )}
 
       <p className="font-body text-xs text-charcoal/40">

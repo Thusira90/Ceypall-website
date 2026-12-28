@@ -83,7 +83,7 @@ const terms: Term[] = [
 
   { term: 'One-way pallet (export pallet)', definition: 'A pallet built for a single journey — from the manufacturer, through export, to the destination — where it is typically discarded, recycled, or entered into a local pool. Most Sri Lankan export pallets are one-way pallets.' },
   { term: 'Returnable pallet', definition: 'A durable pallet designed to be reused many times. Common in closed-loop supply chains and pool systems like EPAL and CHEP. Rare in Sri Lankan export contexts because the return logistics are usually uneconomic.' },
-  { term: 'Container', definition: 'A standard ISO shipping container. The most common sizes for Sri Lankan exports are the 20-foot (holds roughly 10–11 pallets on a single layer) and 40-foot (roughly 20–24 pallets).', related: ['Container rain (container sweat)'] },
+  { term: 'Container', definition: 'A standard ISO shipping container. The most common sizes for Sri Lankan exports are the 20-foot (holds 9–11 pallets on a single layer) and 40-foot (20–23 pallets).', related: ['Container rain (container sweat)'] },
   { term: 'High cube (HC)', definition: 'A 40-foot shipping container with about 30 cm of additional internal height compared to a standard 40-foot container. Often used to accommodate a second stacked pallet layer.' },
 ]
 

@@ -55,7 +55,7 @@ const faqJsonLd = {
     { '@type': 'Question', name: 'Do you deliver pallets to Peliyagoda?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. CeyPall delivers ISPM 15 heat-treated pallets to Peliyagoda warehouses, distribution centres and freight consolidators feeding Colombo Port. Our Kochchikade facility is about 30 km away, so scheduled orders are typically same-day.' } },
     { '@type': 'Question', name: 'How does CeyPall serve Colombo Port shipments?', acceptedAnswer: { '@type': 'Answer', text: 'Peliyagoda is the primary consolidation belt for Colombo Port shipments. We deliver ISPM 15 pallets on your loading schedule, IPPC-stamped with a signed treatment certificate accepted at destination customs.' } },
     { '@type': 'Question', name: 'Can CeyPall handle recurring supply for Peliyagoda 3PLs?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Many Peliyagoda 3PLs and consolidators run weekly or shipment-linked supply agreements with CeyPall. Recurring supply lets us hold buffer stock to standard specifications and dispatch against your vessel departures.' } },
-    { '@type': 'Question', name: 'What pallet sizes are best for Colombo Port container loading?', acceptedAnswer: { '@type': 'Answer', text: 'Container utilisation is highest with 1200 × 1000 mm (21 pallets per 20ft; 42 per 40ft) or 1200 × 800 Euro pallets (25 per 20ft; 50 per 40ft). We build both, and can custom-size to your carton footprint if the standard sizes waste cube.' } },
+    { '@type': 'Question', name: 'What pallet sizes are best for Colombo Port container loading?', acceptedAnswer: { '@type': 'Answer', text: 'Container utilisation is highest with 1200 × 1000 mm (9 per 20ft; 20 per 40ft on a single layer) or 1200 × 800 Euro pallets (11 per 20ft; 23 per 40ft). We build both, and can custom-size to your carton footprint if the standard sizes waste cube.' } },
   ],
 }
 
@@ -65,7 +65,7 @@ const faqs = [
   { q: 'Do you deliver pallets to Peliyagoda?', a: 'Yes. CeyPall delivers ISPM 15 heat-treated pallets to Peliyagoda warehouses, distribution centres and freight consolidators feeding Colombo Port. Our Kochchikade facility is about 30 km away, so scheduled orders are typically same-day.' },
   { q: 'How does CeyPall serve Colombo Port shipments?', a: 'Peliyagoda is the primary consolidation belt for Colombo Port shipments. We deliver ISPM 15 pallets on your loading schedule, IPPC-stamped with a signed treatment certificate accepted at destination customs.' },
   { q: 'Can CeyPall handle recurring supply for Peliyagoda 3PLs?', a: 'Yes. Many Peliyagoda 3PLs and consolidators run weekly or shipment-linked supply agreements with CeyPall. Recurring supply lets us hold buffer stock to standard specifications and dispatch against your vessel departures.' },
-  { q: 'What pallet sizes are best for Colombo Port container loading?', a: 'Container utilisation is highest with 1200 × 1000 mm (21 pallets per 20ft; 42 per 40ft) or 1200 × 800 Euro pallets (25 per 20ft; 50 per 40ft). We build both, and can custom-size to your carton footprint if the standard sizes waste cube.' },
+  { q: 'What pallet sizes are best for Colombo Port container loading?', a: 'Container utilisation is highest with 1200 × 1000 mm (9 per 20ft; 20 per 40ft on a single layer) or 1200 × 800 Euro pallets (11 per 20ft; 23 per 40ft). We build both, and can custom-size to your carton footprint if the standard sizes waste cube.' },
 ]
 
 export default function WoodenPalletsPeliyagodaPage() {

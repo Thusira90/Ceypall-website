@@ -2,77 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
-
-const CONTAINERS = [
-  { label: "20' Standard", lengthMm: 5898, widthMm: 2352, heightMm: 2393, maxPayloadKg: 21770 },
-  { label: "40' Standard", lengthMm: 12032, widthMm: 2352, heightMm: 2393, maxPayloadKg: 26680 },
-  { label: "40' High Cube", lengthMm: 12032, widthMm: 2352, heightMm: 2698, maxPayloadKg: 26460 },
-] as const
-
-const PALLETS = [
-  { label: '1200 x 1000 mm — General Export', lengthMm: 1200, widthMm: 1000 },
-  { label: '1200 x 800 mm — Euro Pallet', lengthMm: 1200, widthMm: 800 },
-  { label: '1219 x 1016 mm — North American (48" x 40")', lengthMm: 1219, widthMm: 1016 },
-  { label: '1100 x 1100 mm — Asia / Pacific', lengthMm: 1100, widthMm: 1100 },
-  { label: 'Custom', lengthMm: 0, widthMm: 0 },
-] as const
-
-interface FloorResult {
-  count: number
-  mainCols: number
-  mainRows: number
-  rotated: boolean
-  gapExtra: number
-  gapSide: 'right' | 'bottom' | 'none'
-  gapCols: number
-  gapRows: number
-}
-
-function fillStrip(stripL: number, stripW: number, pL: number, pW: number): { count: number; cols: number; rows: number } {
-  const a = Math.floor(stripL / pL) * Math.floor(stripW / pW)
-  const b = Math.floor(stripL / pW) * Math.floor(stripW / pL)
-  if (a >= b) return { count: a, cols: Math.floor(stripL / pL), rows: Math.floor(stripW / pW) }
-  return { count: b, cols: Math.floor(stripL / pW), rows: Math.floor(stripW / pL) }
-}
-
-function calcFloorFit(
-  containerL: number, containerW: number,
-  palletL: number, palletW: number,
-): FloorResult {
-  let best: FloorResult = { count: 0, mainCols: 0, mainRows: 0, rotated: false, gapExtra: 0, gapSide: 'none', gapCols: 0, gapRows: 0 }
-
-  for (const rotated of [false, true]) {
-    const pL = rotated ? palletW : palletL
-    const pW = rotated ? palletL : palletW
-
-    const cols = Math.floor(containerL / pL)
-    const rows = Math.floor(containerW / pW)
-    const mainCount = cols * rows
-
-    // Right strip: full container height, remaining width after main columns
-    const rightGapL = containerL - cols * pL
-    const rightFill = fillStrip(rightGapL, containerW, pL, pW)
-
-    // Bottom strip: full container width (main only), remaining height after main rows
-    const bottomGapW = containerW - rows * pW
-    const bottomFill = fillStrip(cols * pL, bottomGapW, pL, pW)
-
-    // Pick the better gap fill
-    let gapExtra = 0, gapSide: 'right' | 'bottom' | 'none' = 'none', gapCols = 0, gapRows = 0
-    if (rightFill.count >= bottomFill.count && rightFill.count > 0) {
-      gapExtra = rightFill.count; gapSide = 'right'; gapCols = rightFill.cols; gapRows = rightFill.rows
-    } else if (bottomFill.count > 0) {
-      gapExtra = bottomFill.count; gapSide = 'bottom'; gapCols = bottomFill.cols; gapRows = bottomFill.rows
-    }
-
-    const total = mainCount + gapExtra
-    if (total > best.count) {
-      best = { count: total, mainCols: cols, mainRows: rows, rotated, gapExtra, gapSide, gapCols, gapRows }
-    }
-  }
-
-  return best
-}
+import { CONTAINERS, PALLETS, LOADING_CLEARANCE_MM, palletsPerLayer, stackLayers as calcStackLayers, usableDims } from '@/lib/containerFit'
 
 export function ContainerCalculator() {
   const [containerIdx, setContainerIdx] = useState(0)
@@ -93,9 +23,9 @@ export function ContainerCalculator() {
 
   const result = useMemo(() => {
     if (palletL <= 0 || palletW <= 0) return null
-    const floor = calcFloorFit(container.lengthMm, container.widthMm, palletL, palletW)
+    const floor = palletsPerLayer(container, palletL, palletW)
     const stackUnitH = palletH + cargoH
-    const stackLayers = cargoH > 0 && stackUnitH > 0 ? Math.floor(container.heightMm / stackUnitH) : 1
+    const stackLayers = calcStackLayers(container, stackUnitH, cargoH > 0)
     const totalPallets = floor.count * stackLayers
     const pL = floor.rotated ? palletW : palletL
     const pW = floor.rotated ? palletL : palletW
@@ -234,6 +164,9 @@ export function ContainerCalculator() {
               <p className="font-body text-sm text-cream/70 mt-1">
                 pallets in a {container.label} container
               </p>
+              <p className="font-body text-xs text-cream/50 mt-3">
+                Allows {LOADING_CLEARANCE_MM} mm loading clearance on length, width and height.
+              </p>
             </div>
 
             {/* Breakdown */}
@@ -279,8 +212,8 @@ export function ContainerCalculator() {
               </p>
               <div className="flex justify-center">
                 <FloorPlanSvg
-                  containerL={container.lengthMm}
-                  containerW={container.widthMm}
+                  containerL={usableDims(container).lengthMm}
+                  containerW={usableDims(container).widthMm}
                   palletL={result.pL}
                   palletW={result.pW}
                   cols={result.mainCols}
