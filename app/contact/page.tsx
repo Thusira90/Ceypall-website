@@ -132,7 +132,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-16 items-start">
             {/* Form */}
             <FadeUp>
-              <div>
+              <div id="enquiry" className="scroll-mt-24">
                 <p className="font-body text-xs font-semibold tracking-[0.15em] uppercase text-accent mb-6">
                   Send an enquiry
                 </p>

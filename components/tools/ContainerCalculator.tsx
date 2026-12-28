@@ -1,8 +1,10 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef } from 'react'
 import Link from 'next/link'
 import { CONTAINERS, PALLETS, LOADING_CLEARANCE_MM, palletsPerLayer, stackLayers as calcStackLayers, usableDims } from '@/lib/containerFit'
+import { buildQuoteQuery, buildWhatsAppUrl, type CalculatorQuote } from '@/lib/calculatorQuote'
+import { trackConversion, CALCULATOR_EVENTS } from '@/lib/analytics'
 
 export function ContainerCalculator() {
   const [containerIdx, setContainerIdx] = useState(0)
@@ -11,6 +13,15 @@ export function ContainerCalculator() {
   const [customW, setCustomW] = useState('')
   const [palletHeightMm, setPalletHeightMm] = useState('150')
   const [cargoHeightMm, setCargoHeightMm] = useState('')
+
+  // calculator_use fires once per page view, on the first input the visitor
+  // changes (the default result alone doesn't count as use).
+  const usedRef = useRef(false)
+  const markUsed = (changed: string) => {
+    if (usedRef.current) return
+    usedRef.current = true
+    trackConversion(CALCULATOR_EVENTS.use, { calculator: 'container', first_input: changed })
+  }
 
   const container = CONTAINERS[containerIdx]
   const palletPreset = PALLETS[palletIdx]
@@ -33,6 +44,27 @@ export function ContainerCalculator() {
     return { ...floor, stackLayers, totalPallets, stackUnitH, pL, pW }
   }, [palletL, palletW, palletH, cargoH, container])
 
+  const quote: CalculatorQuote | null = result && result.totalPallets > 0
+    ? {
+        containerIdx,
+        palletL,
+        palletW,
+        total: result.totalPallets,
+        layers: result.stackLayers,
+      }
+    : null
+
+  const trackCta = (cta: 'quote_form' | 'whatsapp') => {
+    if (!quote) return
+    trackConversion(CALCULATOR_EVENTS.ctaClick, {
+      calculator: 'container',
+      cta,
+      container: container.label,
+      pallet_size: `${palletL}x${palletW}`,
+      pallet_count: quote.total,
+    })
+  }
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
       {/* Input panel */}
@@ -47,7 +79,7 @@ export function ContainerCalculator() {
               <button
                 key={c.label}
                 type="button"
-                onClick={() => setContainerIdx(i)}
+                onClick={() => { setContainerIdx(i); markUsed('container') }}
                 className={`border-2 px-4 py-3 text-left transition-colors duration-150 ${
                   containerIdx === i
                     ? 'border-accent bg-accent/5 text-primary'
@@ -82,7 +114,7 @@ export function ContainerCalculator() {
                   type="radio"
                   name="pallet"
                   checked={palletIdx === i}
-                  onChange={() => setPalletIdx(i)}
+                  onChange={() => { setPalletIdx(i); markUsed('pallet_size') }}
                   className="accent-accent w-4 h-4"
                 />
                 <span className="font-body text-sm text-primary">{p.label}</span>
@@ -97,7 +129,7 @@ export function ContainerCalculator() {
                 <input
                   type="number"
                   value={customL}
-                  onChange={(e) => setCustomL(e.target.value)}
+                  onChange={(e) => { setCustomL(e.target.value); markUsed('custom_size') }}
                   placeholder="e.g. 1200"
                   className="w-full border-2 border-warm-gray px-3 py-2.5 font-body text-sm text-primary focus:border-accent focus:outline-none transition-colors"
                 />
@@ -107,7 +139,7 @@ export function ContainerCalculator() {
                 <input
                   type="number"
                   value={customW}
-                  onChange={(e) => setCustomW(e.target.value)}
+                  onChange={(e) => { setCustomW(e.target.value); markUsed('custom_size') }}
                   placeholder="e.g. 1000"
                   className="w-full border-2 border-warm-gray px-3 py-2.5 font-body text-sm text-primary focus:border-accent focus:outline-none transition-colors"
                 />
@@ -127,7 +159,7 @@ export function ContainerCalculator() {
               <input
                 type="number"
                 value={palletHeightMm}
-                onChange={(e) => setPalletHeightMm(e.target.value)}
+                onChange={(e) => { setPalletHeightMm(e.target.value); markUsed('pallet_height') }}
                 placeholder="150"
                 className="w-full border-2 border-warm-gray px-3 py-2.5 font-body text-sm text-primary focus:border-accent focus:outline-none transition-colors"
               />
@@ -137,7 +169,7 @@ export function ContainerCalculator() {
               <input
                 type="number"
                 value={cargoHeightMm}
-                onChange={(e) => setCargoHeightMm(e.target.value)}
+                onChange={(e) => { setCargoHeightMm(e.target.value); markUsed('cargo_height') }}
                 placeholder="e.g. 1200"
                 className="w-full border-2 border-warm-gray px-3 py-2.5 font-body text-sm text-primary focus:border-accent focus:outline-none transition-colors"
               />
@@ -225,21 +257,36 @@ export function ContainerCalculator() {
               </div>
             </div>
 
-            {/* CTA */}
+            {/* CTA: only when the load actually fits (cargo can be too tall to stack). */}
+            {quote && (
             <div className="bg-accent/10 border-2 border-accent/20 p-6">
               <p className="font-body text-sm text-primary font-semibold mb-1">
-                Need pallets for your next shipment?
+                Need {result.totalPallets} pallets for this container?
               </p>
               <p className="font-body text-xs text-charcoal/60 mb-4">
-                CeyPall manufactures all standard sizes with ISPM 15 heat treatment and island-wide delivery.
+                CeyPall makes all standard sizes with ISPM 15 heat treatment and island-wide delivery.
+                We&apos;ll include these details in your enquiry.
               </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-body font-semibold text-sm px-5 py-2.5 transition-colors duration-200"
-              >
-                Get a quote →
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  href={`/contact?${buildQuoteQuery(quote)}#enquiry`}
+                  onClick={() => trackCta('quote_form')}
+                  className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-body font-semibold text-sm px-5 py-2.5 transition-colors duration-200"
+                >
+                  Get a quote for these pallets →
+                </Link>
+                <a
+                  href={buildWhatsAppUrl(quote)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackCta('whatsapp')}
+                  className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20BA5A] text-white font-body font-semibold text-sm px-5 py-2.5 transition-colors duration-200"
+                >
+                  Ask on WhatsApp
+                </a>
+              </div>
             </div>
+            )}
           </div>
         ) : (
           <div className="bg-warm-gray/40 border-2 border-warm-gray p-8 text-center">

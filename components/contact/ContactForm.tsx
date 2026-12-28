@@ -1,12 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
 import { trackConversion, trackMetaEvent, CONVERSION_EVENTS } from '@/lib/analytics'
+import { parseQuoteQuery, describeQuote, quantityBandFor } from '@/lib/calculatorQuote'
 
 // Quantity bands — the single strongest qualifier on this form. Values are
 // ASCII-safe for analytics params; labels are en-dashed for display.
@@ -82,15 +83,28 @@ type ContactFormProps = {
 export function ContactForm({ formLocation = 'contact', compact = false }: ContactFormProps = {}) {
   const [submitted, setSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
+  const [leadSource, setLeadSource] = useState<string | null>(null)
 
   const {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
   })
+
+  // Prefill from a container-calculator link (/contact?source=container-calculator&...).
+  // Read from window.location rather than useSearchParams so the page can stay static.
+  useEffect(() => {
+    const quote = parseQuoteQuery(window.location.search)
+    if (!quote) return
+    setLeadSource('container_calculator')
+    setValue('message', describeQuote(quote))
+    setValue('quantity', quantityBandFor(quote.total))
+    setValue('palletUse', 'export')
+  }, [setValue])
 
   const onSubmit = async (data: FormValues) => {
     setSubmitError(null)
@@ -110,6 +124,7 @@ export function ContactForm({ formLocation = 'contact', compact = false }: Conta
         pallet_use: data.palletUse,
         quantity_band: data.quantity,
         industry: data.industry || 'not_specified',
+        lead_source: leadSource || 'none',
       })
       trackMetaEvent('Lead', { content_name: 'Quote Request' })
     } catch (err) {
