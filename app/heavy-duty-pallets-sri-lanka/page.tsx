@@ -53,7 +53,6 @@ const productJsonLd = {
     '@type': 'AggregateOffer',
     priceCurrency: 'LKR',
     lowPrice: '3250.00',
-    highPrice: '8750.00',
     availability: 'https://schema.org/InStock',
     url: 'https://www.ceypall.com/heavy-duty-pallets-sri-lanka',
     seller: { '@id': 'https://www.ceypall.com/#organization' },

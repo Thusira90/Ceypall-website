@@ -24,7 +24,7 @@ Key facts:
 - Registered with the National Plant Quarantine Service (NPQS), Sri Lanka.
 - No minimum order quantity: from a single pallet to a full container.
 - Typical lead time: 3–5 working days for standard sizes.
-- Published price guide: about Rs 2,500–8,500 per pallet depending on size and treatment.
+- Published price guide: from Rs 1,850 per pallet, depending on size and treatment.
 - Hours: Monday–Saturday, 8:30am–5:30pm (Sri Lanka time).
 - Contact: office@ceypall.com · +94 71 471 1417 (call or WhatsApp) · 1088 Colombo Road, Daluwakotuwa, Kochchikade 11540.
 

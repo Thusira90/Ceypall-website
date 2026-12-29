@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const proof = [
   { value: 'LK-0175', label: 'NPQS-registered ISPM 15 provider' },
-  { value: 'Rs 2,500–8,500', label: 'Typical price per pallet' },
+  { value: 'From Rs 1,850', label: 'Price per pallet' },
   { value: '3–5 days', label: 'Standard lead time, island-wide' },
   { value: 'No MOQ', label: 'One pallet to a full container' },
 ]

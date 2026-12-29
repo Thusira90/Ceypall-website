@@ -85,8 +85,7 @@ const productListJsonLd = {
         offers: {
           '@type': 'AggregateOffer',
           priceCurrency: 'LKR',
-          lowPrice: '2450.00',
-          highPrice: '8750.00',
+          lowPrice: '1850.00',
           availability: 'https://schema.org/InStock',
           url: 'https://www.ceypall.com/contact',
           seller: { '@id': 'https://www.ceypall.com/#organization' },
@@ -109,8 +108,7 @@ const productListJsonLd = {
         offers: {
           '@type': 'AggregateOffer',
           priceCurrency: 'LKR',
-          lowPrice: '2450.00',
-          highPrice: '8750.00',
+          lowPrice: '1850.00',
           availability: 'https://schema.org/InStock',
           url: 'https://www.ceypall.com/contact',
           seller: { '@id': 'https://www.ceypall.com/#organization' },

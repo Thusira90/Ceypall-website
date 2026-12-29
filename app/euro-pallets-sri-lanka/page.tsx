@@ -62,8 +62,7 @@ const productJsonLd = {
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'LKR',
-    lowPrice: '2450.00',
-    highPrice: '8750.00',
+    lowPrice: '1850.00',
     availability: 'https://schema.org/InStock',
     url: 'https://www.ceypall.com/euro-pallets-sri-lanka',
     seller: { '@id': 'https://www.ceypall.com/#organization' },
@@ -119,7 +118,7 @@ const faqJsonLd = {
       name: 'How much do Euro pallets cost in Sri Lanka?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Euro pallet prices in Sri Lanka depend on timber grade, deck configuration, load rating and order quantity. As a general guide CeyPall pallets range from approximately LKR 2,450 to LKR 8,750 per unit. Contact CeyPall with your quantity and specification for an exact quotation.',
+        text: 'Euro pallet prices in Sri Lanka depend on timber grade, deck configuration, load rating and order quantity. As a general guide CeyPall pallets start from LKR 1,850 per unit. Contact CeyPall with your quantity and specification for an exact quotation.',
       },
     },
   ],
@@ -208,7 +207,7 @@ const faqs = [
   },
   {
     q: 'How much do Euro pallets cost?',
-    a: 'Prices depend on timber grade, deck configuration, load rating and order quantity. As a general guide our pallets range from approximately LKR 2,450 to LKR 8,750 per unit. Contact us with your quantity and specification for an exact quotation.',
+    a: 'Prices depend on timber grade, deck configuration, load rating and order quantity. As a general guide our pallets start from LKR 1,850 per unit. Contact us with your quantity and specification for an exact quotation.',
   },
 ]
 
