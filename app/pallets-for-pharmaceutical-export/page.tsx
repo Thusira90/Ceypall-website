@@ -67,8 +67,8 @@ export default function PalletsForPharmaExportPage() {
 
       <nav aria-label="Breadcrumb" className="bg-cream border-b border-warm-gray">
         <div className="container-content py-3">
-          <ol className="flex items-center gap-2 font-body text-xs text-charcoal/50">
-            <li><Link href="/" className="hover:text-accent transition-colors duration-150">Home</Link></li>
+          <ol className="flex items-center gap-2 font-body text-xs text-charcoal/70">
+            <li><Link href="/" className="hover:text-primary hover:underline underline-offset-2 transition-colors duration-150">Home</Link></li>
             <li aria-hidden="true" className="select-none">›</li>
             <li className="text-charcoal/80 font-medium">Pharmaceutical Pallets</li>
           </ol>
