@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const proof = [
   { value: 'LK-0175', label: 'NPQS-registered ISPM 15 provider' },
-  { value: 'Rs 2,500–8,500', label: 'Typical price per pallet' },
+  { value: 'From Rs 1,850', label: 'Price per pallet' },
   { value: '3–5 days', label: 'Standard lead time, island-wide' },
   { value: 'No MOQ', label: 'One pallet to a full container' },
 ]
@@ -55,7 +55,7 @@ export default function GetAQuotePage() {
             <div className="flex flex-wrap gap-3 mb-8">
               <a
                 href="tel:+94714711417"
-                className="inline-flex items-center justify-center font-body font-semibold px-6 py-3 text-sm bg-accent hover:bg-accent-hover text-white border-2 border-accent transition-colors"
+                className="inline-flex items-center justify-center font-body font-semibold px-6 py-3 text-sm bg-accent hover:bg-accent-light text-charcoal border-2 border-accent transition-colors"
               >
                 Call 0714 711 417
               </a>

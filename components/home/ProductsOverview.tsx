@@ -93,20 +93,20 @@ export function ProductsOverview() {
             >
               <Link href={href} className="group flex flex-col p-8 gap-6 h-full">
                 <div className="flex items-start justify-between">
-                  <div className={`w-14 h-14 flex items-center justify-center ${accent ? 'bg-white/15 text-white' : 'bg-white/5 text-accent'}`}>
+                  <div className={`w-14 h-14 flex items-center justify-center ${accent ? 'bg-charcoal/10 text-charcoal' : 'bg-white/5 text-accent'}`}>
                     {icon}
                   </div>
-                  <span className={`font-body text-xs font-semibold tracking-[0.12em] uppercase px-2.5 py-1 ${accent ? 'bg-white/20 text-white' : 'bg-white/8 text-cream/60'}`}>
+                  <span className={`font-body text-xs font-semibold tracking-[0.12em] uppercase px-2.5 py-1 ${accent ? 'bg-charcoal/10 text-charcoal' : 'bg-white/8 text-cream/60'}`}>
                     {tag}
                   </span>
                 </div>
 
                 <div>
-                  <p className={`font-body text-xs mb-1 ${accent ? 'text-white/70' : 'text-cream/50'}`}>{subtitle}</p>
-                  <h3 className={`font-display text-xl font-semibold mb-4 ${accent ? 'text-white' : 'text-cream'}`}>
+                  <p className={`font-body text-xs mb-1 ${accent ? 'text-charcoal/90' : 'text-cream/50'}`}>{subtitle}</p>
+                  <h3 className={`font-display text-xl font-semibold mb-4 ${accent ? 'text-charcoal' : 'text-cream'}`}>
                     {title}
                   </h3>
-                  <p className={`font-body text-sm leading-relaxed ${accent ? 'text-white/80' : 'text-cream/65'}`}>
+                  <p className={`font-body text-sm leading-relaxed ${accent ? 'text-charcoal/90' : 'text-cream/65'}`}>
                     {body}
                   </p>
                 </div>
@@ -114,15 +114,15 @@ export function ProductsOverview() {
                 <ul className="space-y-2 mt-auto">
                   {features.map((f) => (
                     <li key={f} className="flex items-center gap-2.5">
-                      <svg className={`w-3.5 h-3.5 flex-shrink-0 ${accent ? 'text-white' : 'text-accent'}`} viewBox="0 0 14 14" fill="none">
+                      <svg className={`w-3.5 h-3.5 flex-shrink-0 ${accent ? 'text-charcoal' : 'text-accent'}`} viewBox="0 0 14 14" fill="none">
                         <path d="M2 7l3.5 3.5L12 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                      <span className={`font-body text-xs ${accent ? 'text-white/85' : 'text-cream/70'}`}>{f}</span>
+                      <span className={`font-body text-xs ${accent ? 'text-charcoal/90' : 'text-cream/70'}`}>{f}</span>
                     </li>
                   ))}
                 </ul>
 
-                <span className={`inline-flex items-center gap-1.5 font-body text-xs font-semibold tracking-[0.08em] uppercase ${accent ? 'text-white' : 'text-accent'}`}>
+                <span className={`inline-flex items-center gap-1.5 font-body text-xs font-semibold tracking-[0.08em] uppercase ${accent ? 'text-charcoal' : 'text-accent'}`}>
                   Learn more
                   <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 14 14" fill="none">
                     <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

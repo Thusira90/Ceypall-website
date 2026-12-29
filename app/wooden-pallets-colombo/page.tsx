@@ -483,14 +483,14 @@ export default function ColomboPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h2 className="font-display text-2xl text-white">
+            <h2 className="font-display text-2xl text-charcoal">
               Need pallets delivered to Colombo?
             </h2>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               Send us your size, quantity, and required date — we&apos;ll confirm quickly.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

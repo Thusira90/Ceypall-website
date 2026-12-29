@@ -62,8 +62,7 @@ const productJsonLd = {
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'LKR',
-    lowPrice: '2450.00',
-    highPrice: '8750.00',
+    lowPrice: '1850.00',
     availability: 'https://schema.org/InStock',
     url: 'https://www.ceypall.com/euro-pallets-sri-lanka',
     seller: { '@id': 'https://www.ceypall.com/#organization' },
@@ -119,7 +118,7 @@ const faqJsonLd = {
       name: 'How much do Euro pallets cost in Sri Lanka?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Euro pallet prices in Sri Lanka depend on timber grade, deck configuration, load rating and order quantity. As a general guide CeyPall pallets range from approximately LKR 2,450 to LKR 8,750 per unit. Contact CeyPall with your quantity and specification for an exact quotation.',
+        text: 'Euro pallet prices in Sri Lanka depend on timber grade, deck configuration, load rating and order quantity. As a general guide CeyPall pallets start from LKR 1,850 per unit. Contact CeyPall with your quantity and specification for an exact quotation.',
       },
     },
   ],
@@ -208,7 +207,7 @@ const faqs = [
   },
   {
     q: 'How much do Euro pallets cost?',
-    a: 'Prices depend on timber grade, deck configuration, load rating and order quantity. As a general guide our pallets range from approximately LKR 2,450 to LKR 8,750 per unit. Contact us with your quantity and specification for an exact quotation.',
+    a: 'Prices depend on timber grade, deck configuration, load rating and order quantity. As a general guide our pallets start from LKR 1,850 per unit. Contact us with your quantity and specification for an exact quotation.',
   },
 ]
 
@@ -453,18 +452,18 @@ export default function EuroPalletsSriLankaPage() {
         <div className="container-content">
           <FadeUp>
             <div className="max-w-2xl mx-auto text-center">
-              <h2 className="font-display text-display-md text-white">Order Euro Pallets from CeyPall</h2>
-              <span className="block w-10 h-0.5 bg-white/40 mt-4 mb-5 mx-auto" />
-              <p className="font-body text-base text-white/80 leading-relaxed mb-8">
+              <h2 className="font-display text-display-md text-charcoal">Order Euro Pallets from CeyPall</h2>
+              <span className="block w-10 h-0.5 bg-charcoal/40 mt-4 mb-5 mx-auto" />
+              <p className="font-body text-base text-charcoal/90 leading-relaxed mb-8">
                 Euro-standard 1200 × 800 mm pallets,{' '}
-                <Link href="/heat-treated-pallets" className="text-white underline underline-offset-2 hover:text-white/80 transition-colors">
+                <Link href="/heat-treated-pallets" className="text-charcoal underline underline-offset-2 hover:decoration-2 transition-colors">
                   heat treated
                 </Link>{' '}
                 to ISPM 15 and IPPC stamped — manufactured in Sri Lanka, delivered island-wide.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Button href="/contact" variant="outline-light" size="lg">Request a quotation →</Button>
-                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-white/90 hover:text-white transition-colors duration-200">
+                <Button href="/contact" variant="outline-dark" size="lg">Request a quotation →</Button>
+                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-charcoal/90 hover:text-charcoal transition-colors duration-200">
                   <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none">
                     <path d="M3 2h3l1 3-1.5 1.5c.9 1.8 2.2 3.1 4 4L11 9l3 1v3a1 1 0 01-1 1C5.4 14 2 10.6 2 3a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>

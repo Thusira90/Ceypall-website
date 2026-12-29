@@ -62,8 +62,7 @@ const productJsonLd = {
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'LKR',
-    lowPrice: '2450.00',
-    highPrice: '8750.00',
+    lowPrice: '1850.00',
     availability: 'https://schema.org/InStock',
     url: 'https://www.ceypall.com/custom-wooden-pallets-sri-lanka',
     seller: { '@id': 'https://www.ceypall.com/#organization' },
@@ -340,7 +339,7 @@ export default function CustomWoodenPalletsSriLankaPage() {
               <FadeUp key={num} delay={i * 0.07}>
                 <li className="bg-cream p-8 flex flex-col gap-4 h-full list-none">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center justify-center w-8 h-8 bg-accent text-white font-body text-xs font-bold flex-shrink-0">{num}</span>
+                    <span className="inline-flex items-center justify-center w-8 h-8 bg-accent text-charcoal font-body text-xs font-bold flex-shrink-0">{num}</span>
                     <h3 className="font-display text-base font-semibold text-primary">{title}</h3>
                   </div>
                   <p className="font-body text-sm text-charcoal/65 leading-relaxed">{desc}</p>
@@ -390,7 +389,7 @@ export default function CustomWoodenPalletsSriLankaPage() {
               <FadeUp key={step} delay={i * 0.06}>
                 <li className="bg-cream p-8 flex flex-col gap-4 h-full list-none">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center justify-center w-8 h-8 bg-accent text-white font-body text-xs font-bold flex-shrink-0">{step}</span>
+                    <span className="inline-flex items-center justify-center w-8 h-8 bg-accent text-charcoal font-body text-xs font-bold flex-shrink-0">{step}</span>
                     <h3 className="font-display text-base font-semibold text-primary leading-snug">{title}</h3>
                   </div>
                   <p className="font-body text-sm text-charcoal/65 leading-relaxed">{body}</p>
@@ -443,18 +442,18 @@ export default function CustomWoodenPalletsSriLankaPage() {
         <div className="container-content">
           <FadeUp>
             <div className="max-w-2xl mx-auto text-center">
-              <h2 className="font-display text-display-md text-white">Get a Custom Pallet Built to Your Spec</h2>
-              <span className="block w-10 h-0.5 bg-white/40 mt-4 mb-5 mx-auto" />
-              <p className="font-body text-base text-white/80 leading-relaxed mb-8">
+              <h2 className="font-display text-display-md text-charcoal">Get a Custom Pallet Built to Your Spec</h2>
+              <span className="block w-10 h-0.5 bg-charcoal/40 mt-4 mb-5 mx-auto" />
+              <p className="font-body text-base text-charcoal/90 leading-relaxed mb-8">
                 Send us your cargo dimensions and weight. We design, manufacture,{' '}
-                <Link href="/heat-treated-pallets" className="text-white underline underline-offset-2 hover:text-white/80 transition-colors">
+                <Link href="/heat-treated-pallets" className="text-charcoal underline underline-offset-2 hover:decoration-2 transition-colors">
                   heat treat
                 </Link>{' '}
                 and deliver — anywhere in Sri Lanka.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Button href="/contact" variant="outline-light" size="lg">Request a quotation →</Button>
-                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-white/90 hover:text-white transition-colors duration-200">
+                <Button href="/contact" variant="outline-dark" size="lg">Request a quotation →</Button>
+                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-charcoal/90 hover:text-charcoal transition-colors duration-200">
                   <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none">
                     <path d="M3 2h3l1 3-1.5 1.5c.9 1.8 2.2 3.1 4 4L11 9l3 1v3a1 1 0 01-1 1C5.4 14 2 10.6 2 3a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>

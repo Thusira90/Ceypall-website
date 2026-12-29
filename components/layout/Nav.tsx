@@ -183,7 +183,7 @@ export function Nav() {
           <div className="flex items-center gap-3">
             <Link
               href="/contact"
-              className="hidden lg:inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white font-body font-semibold text-sm px-5 py-2.5 transition-colors duration-200"
+              className="hidden lg:inline-flex items-center gap-1.5 bg-accent hover:bg-accent-light text-charcoal font-body font-semibold text-sm px-5 py-2.5 transition-colors duration-200"
             >
               Get a quote
               <svg className="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none">
@@ -275,7 +275,7 @@ export function Nav() {
               ))}
               <Link
                 href="/contact"
-                className="mt-6 inline-flex items-center justify-center gap-2 bg-accent text-white font-body font-semibold text-sm px-6 py-4 transition-colors duration-200"
+                className="mt-6 inline-flex items-center justify-center gap-2 bg-accent text-charcoal font-body font-semibold text-sm px-6 py-4 transition-colors duration-200"
               >
                 Get a quote →
               </Link>

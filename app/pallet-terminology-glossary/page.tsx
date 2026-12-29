@@ -161,7 +161,7 @@ export default function PalletTerminologyGlossaryPage() {
                   <a
                     key={L}
                     href={`#letter-${L}`}
-                    className="inline-flex items-center justify-center w-9 h-9 border border-cream/25 text-cream/85 hover:bg-accent hover:text-white hover:border-accent transition-colors duration-150 font-body text-sm font-semibold"
+                    className="inline-flex items-center justify-center w-9 h-9 border border-cream/25 text-cream/85 hover:bg-accent hover:text-charcoal hover:border-accent transition-colors duration-150 font-body text-sm font-semibold"
                     aria-label={`Jump to terms beginning with ${L}`}
                   >
                     {L}
@@ -254,14 +254,14 @@ export default function PalletTerminologyGlossaryPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h2 className="font-display text-2xl text-white">
+            <h2 className="font-display text-2xl text-charcoal">
               Term you can&apos;t find here?
             </h2>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               Ask us — we&apos;ll answer directly and add it to the glossary.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Ask a question →
           </Button>
         </div>
