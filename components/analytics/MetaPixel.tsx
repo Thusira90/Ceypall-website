@@ -3,6 +3,7 @@
 import Script from 'next/script'
 import { useEffect, useState } from 'react'
 import { syncInternalFlagFromUrl, isInternalDevice } from '@/lib/internalTraffic'
+import { CONSENT_EVENT, hasAnalyticsConsent } from '@/lib/consent'
 
 // Meta Pixel base code. Loads only on the canonical production host so
 // preview deployments and local dev don't pollute the Pixel data (same
@@ -24,14 +25,26 @@ export function MetaPixel() {
     const isProd =
       process.env.NEXT_PUBLIC_VERCEL_ENV === 'production' &&
       window.location.hostname === PRODUCTION_HOST
-    if (isProd) setEnabled(true)
+    if (!isProd) return
+    // Meta has no consent mode, so the Pixel loads only after the visitor
+    // accepts cookies: on a later visit from the stored choice, or straight
+    // away when they tap Accept (ConsentBanner fires CONSENT_EVENT).
+    if (hasAnalyticsConsent()) {
+      setEnabled(true)
+      return
+    }
+    const onConsent = () => {
+      if (hasAnalyticsConsent()) setEnabled(true)
+    }
+    window.addEventListener(CONSENT_EVENT, onConsent)
+    return () => window.removeEventListener(CONSENT_EVENT, onConsent)
   }, [])
 
   if (!enabled || !META_PIXEL_ID) return null
 
   return (
     <>
-      <Script id="meta-pixel" strategy="afterInteractive">
+      <Script id="meta-pixel" strategy="lazyOnload">
         {`
           !function(f,b,e,v,n,t,s)
           {if(f.fbq)return;n=f.fbq=function(){n.callMethod?

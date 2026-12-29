@@ -6,11 +6,12 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
-  title: 'Food Grade Pallets Sri Lanka | ISPM 15 Heat Treated',
+  title: 'Food Grade Pallets Sri Lanka | Heat Treated',
   description:
-    'Food grade wooden pallets from CeyPall — heat treated to ISPM 15, no chemical residue, low moisture. Trusted by CBL Natural Foods, Akbar Brothers, and Ceylon Tea Marketing.',
+    'Food grade pallets heat treated to ISPM 15, with no chemical residue and low moisture. Trusted by CBL Natural Foods, Akbar Brothers and Ceylon Tea Marketing.',
   alternates: {
     canonical: 'https://www.ceypall.com/food-grade-pallets-sri-lanka',
   },
@@ -281,6 +282,7 @@ export default function FoodGradePalletsPage() {
       </section>
 
       {/* Related pages */}
+      <RelatedArticles slugs={['vacuum-pressure-impregnated-vs-heat-treated-pallets', 'pallet-moisture-content-guide-exporters']} />
       <RelatedLinks
         links={[
           { href: '/heat-treated-pallets', title: 'Heat Treated Pallets', description: 'ISPM 15 heat treatment to 56°C — no chemicals, universally accepted.' },

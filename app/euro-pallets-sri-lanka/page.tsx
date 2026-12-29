@@ -7,6 +7,7 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
   title: 'Euro Pallets Sri Lanka | 1200 × 800 mm EUR Pallets',
@@ -326,7 +327,7 @@ export default function EuroPalletsSriLankaPage() {
                 <ul className="space-y-5">
                   {specs.map(({ label, value }) => (
                     <li key={label} className="flex flex-col gap-1 border-b border-cream/10 pb-5 last:border-0 last:pb-0">
-                      <span className="font-body text-xs text-cream/50 uppercase tracking-wider">{label}</span>
+                      <span className="font-body text-xs text-cream/60 uppercase tracking-wider">{label}</span>
                       <span className="font-body text-sm font-semibold text-cream/90">{value}</span>
                     </li>
                   ))}
@@ -437,6 +438,7 @@ export default function EuroPalletsSriLankaPage() {
       </section>
 
       {/* ── Related pages ─────────────────────────────────────────────── */}
+      <RelatedArticles slugs={['pallet-requirements-exporting-to-eu-from-sri-lanka', 'standard-pallet-sizes-sri-lanka', 'how-many-pallets-fit-in-a-container']} />
       <RelatedLinks
         links={[
           { href: '/heat-treated-pallets', title: 'Heat Treated Pallets', description: 'ISPM 15 heat treatment to 56°C, IPPC-stamped and export-ready.' },

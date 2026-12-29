@@ -11,7 +11,7 @@ import { SchemaScript } from '@/components/ui/SchemaScript'
 export const metadata: Metadata = {
   title: 'Pallet Supplier Sri Lanka | Wooden Pallet Supply',
   description:
-    'CeyPall is a manufacturer and pallet supplier in Sri Lanka — standard, custom, export and ISPM 15 heat-treated wooden pallets. Recurring supply, island-wide delivery.',
+    'Pallet manufacturer and supplier in Sri Lanka: standard, custom, export and ISPM 15 heat-treated wooden pallets. Recurring supply and island-wide delivery.',
   twitter: {
     description:
       'Buy wooden pallets from CeyPall — Sri Lanka pallet supplier and manufacturer. Standard, custom and ISPM 15 export pallets. One-off orders and recurring supply.',

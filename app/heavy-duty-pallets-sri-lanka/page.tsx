@@ -7,11 +7,12 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
   title: 'Heavy-Duty Wooden Pallets Sri Lanka | Load-Rated',
   description:
-    'Heavy-duty wooden pallets built in Sri Lanka for machinery, drums and dense cargo. Load-rated 1,500–2,000 kg+, reinforced deck and stringers. ISPM 15 or VPI-treated.',
+    'Heavy-duty wooden pallets made in Sri Lanka for machinery, drums and dense cargo. Rated 1,500–2,000 kg+, reinforced deck and stringers. ISPM 15 or VPI.',
   twitter: {
     description:
       'CeyPall heavy-duty wooden pallets — load-rated for machinery, drums and heavy industrial cargo. Manufactured in Sri Lanka, delivered island-wide.',
@@ -341,6 +342,7 @@ export default function HeavyDutyPalletsSriLankaPage() {
         </div>
       </section>
 
+      <RelatedArticles slugs={['block-pallet-vs-stringer-pallet', 'pallet-storage-handling-best-practices']} />
       <RelatedLinks
         links={[
           { href: '/industrial-pallets-sri-lanka', title: 'Industrial Pallets', description: 'Load-rated pallets across duty classes for manufacturing and warehousing.' },

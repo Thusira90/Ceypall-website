@@ -8,9 +8,9 @@ import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 
 export const metadata: Metadata = {
-  title: 'Pallets for Machinery Export Sri Lanka | Heavy-Duty ISPM 15',
+  title: 'Machinery Export Pallets Sri Lanka | ISPM 15',
   description:
-    'Heavy-duty ISPM 15 wooden pallets and custom bases for Sri Lankan machinery, engineering and heavy-cargo exporters. Load-rated, IPPC-stamped, engineered to weight.',
+    'Heavy-duty ISPM 15 pallets and custom bases for Sri Lankan machinery, engineering and heavy-cargo exporters. Load-rated, IPPC-stamped, built to weight.',
   alternates: { canonical: 'https://www.ceypall.com/pallets-for-machinery-export' },
   openGraph: {
     title: 'Machinery Export Pallets Sri Lanka | CeyPall',

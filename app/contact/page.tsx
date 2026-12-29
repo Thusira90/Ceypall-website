@@ -5,9 +5,9 @@ import { ContactForm } from '@/components/contact/ContactForm'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 
 export const metadata: Metadata = {
-  title: 'Contact — Get a Quote',
+  title: 'Contact Us — Get a Pallet Quote',
   description:
-    'Request a quote from CeyPall for ISPM 15 heat-treated export or VPI storage pallets. No minimum order. Call or WhatsApp 0714 711 417 or email office@ceypall.com.',
+    'Get a quote from CeyPall for ISPM 15 heat-treated export or VPI storage pallets. No minimum order. Call or WhatsApp 0714 711 417 or email office@ceypall.com.',
   alternates: {
     canonical: 'https://www.ceypall.com/contact',
   },

@@ -10,7 +10,7 @@ import { SpecificationCalculator } from '@/components/tools/SpecificationCalcula
 export const metadata: Metadata = {
   title: 'Pallet Specification Calculator | Board & Stringer',
   description:
-    'Enter your pallet dimensions, maximum load, entry type and application. Get an indicative CeyPall specification — board thickness, stringer, deck type and treatment.',
+    'Enter pallet dimensions, maximum load, entry type and use. Get an indicative CeyPall specification: board thickness, stringer, deck type and treatment.',
   alternates: { canonical: 'https://www.ceypall.com/pallet-specification-calculator' },
   openGraph: {
     title: 'Pallet Specification Calculator | CeyPall',

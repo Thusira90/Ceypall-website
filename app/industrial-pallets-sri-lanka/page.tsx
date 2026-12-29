@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 
 export const metadata: Metadata = {
-  title: 'Industrial Pallets Sri Lanka | Heavy-Duty Wooden Pallets',
+  title: 'Industrial & Heavy-Duty Pallets Sri Lanka',
   description:
     'Heavy-duty industrial wooden pallets from CeyPall, Sri Lanka — load-rated, ISPM 15 heat treated or VPI-treated for long-term storage. Island-wide delivery.',
   twitter: {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 const speakableJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Industrial Pallets Sri Lanka | Heavy-Duty Wooden Pallets',
+  name: 'Industrial & Heavy-Duty Pallets Sri Lanka',
   url: 'https://www.ceypall.com/industrial-pallets-sri-lanka',
   speakable: {
     '@type': 'SpeakableSpecification',

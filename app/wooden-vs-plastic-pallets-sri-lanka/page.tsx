@@ -8,14 +8,14 @@ import { FaqSection } from '@/components/ui/FaqSection'
 import { Button } from '@/components/ui/Button'
 
 export const metadata: Metadata = {
-  title: 'Wooden vs Plastic Pallets in Sri Lanka — Which to Choose',
+  title: 'Wooden vs Plastic Pallets in Sri Lanka',
   description:
     'An honest comparison of wooden vs plastic pallets for Sri Lankan exporters — cost, hygiene, ISPM 15 export compliance, repairability, and when plastic wins',
   alternates: {
     canonical: 'https://www.ceypall.com/wooden-vs-plastic-pallets-sri-lanka',
   },
   openGraph: {
-    title: 'Wooden vs Plastic Pallets in Sri Lanka — Which to Choose | CeyPall',
+    title: 'Wooden vs Plastic Pallets in Sri Lanka | CeyPall',
     description:
       'Cost, hygiene, ISPM 15 export compliance, repairability, and when plastic is genuinely the better choice — a balanced comparison for Sri Lankan exporters and warehouses.',
     url: 'https://www.ceypall.com/wooden-vs-plastic-pallets-sri-lanka',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Wooden vs Plastic Pallets in Sri Lanka — Which to Choose | CeyPall',
+    title: 'Wooden vs Plastic Pallets in Sri Lanka | CeyPall',
     description:
       'A balanced comparison of wooden and plastic pallets for Sri Lankan exporters — cost, hygiene, export compliance, and when plastic wins.',
     images: ['/opengimage.jpg'],

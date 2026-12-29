@@ -7,6 +7,7 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
   title: 'Heat Treated Pallets Sri Lanka | ISPM 15 Certified',
@@ -506,7 +507,7 @@ export default function HeatTreatedPalletsPage() {
                     { label: 'CeyPall registration', value: 'NPQS-registered provider' },
                   ].map(({ label, value }) => (
                     <li key={label} className="flex flex-col gap-1 border-b border-cream/10 pb-5 last:border-0 last:pb-0">
-                      <span className="font-body text-xs text-cream/50 uppercase tracking-wider">{label}</span>
+                      <span className="font-body text-xs text-cream/60 uppercase tracking-wider">{label}</span>
                       <span className="font-body text-sm font-semibold text-cream/90">{value}</span>
                     </li>
                   ))}
@@ -1006,6 +1007,7 @@ export default function HeatTreatedPalletsPage() {
       </section>
 
       {/* ── Related pages ─────────────────────────────────────────────── */}
+      <RelatedArticles slugs={['how-to-store-heat-treated-export-pallets', 'can-heat-treated-pallets-be-stored-outside', 'heat-treatment-vs-methyl-bromide-fumigation', 'vacuum-pressure-impregnated-vs-heat-treated-pallets']} />
       <RelatedLinks
         links={[
           { href: '/export-pallet-manufacturer-sri-lanka', title: 'Export Pallet Manufacturer', description: 'ISPM 15 certified pallets for every Sri Lankan export destination.' },

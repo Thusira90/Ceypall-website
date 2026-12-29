@@ -6,9 +6,10 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { Button } from '@/components/ui/Button'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
-  title: 'Wooden Pallets Sri Lanka — ISPM 15 Certified, Island-Wide',
+  title: 'Wooden Pallets Sri Lanka — ISPM 15, Island-Wide',
   description:
     'Wooden pallets Sri Lanka: ISPM 15 certified, IPPC-stamped, heat treated in Kochchikade. Delivered to every BOI EPZ, industrial estate and port island-wide.',
   twitter: {
@@ -522,6 +523,7 @@ export default function WoodenPalletsSriLankaPage() {
       </section>
 
       {/* ── Related pages ─────────────────────────────────────────────── */}
+      <RelatedArticles slugs={['vacuum-pressure-impregnated-vs-heat-treated-pallets', 'how-to-choose-pallet-supplier-sri-lanka', 'pallet-storage-handling-best-practices']} />
       <RelatedLinks
         links={[
           { href: '/wooden-pallets-colombo', title: 'Pallets in Colombo', description: 'Supply to Colombo port exporters and Western Province warehouses.' },

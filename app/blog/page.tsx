@@ -8,14 +8,14 @@ import { SchemaScript } from '@/components/ui/SchemaScript'
 export const metadata: Metadata = {
   title: 'Blog — ISPM 15 & Export Pallet Guides',
   description:
-    'Expert guides on ISPM 15, wooden pallets, and export packaging for Sri Lankan exporters and manufacturers.',
+    'Practical guides on ISPM 15, wooden pallets and export packaging for Sri Lankan exporters and manufacturers: compliance, sizes, storage and costs.',
   alternates: {
     canonical: 'https://www.ceypall.com/blog',
   },
   openGraph: {
     title: 'Blog — ISPM 15 & Export Pallet Guides | CeyPall',
     description:
-      'Expert guides on ISPM 15, wooden pallets, and export packaging for Sri Lankan exporters and manufacturers.',
+      'Practical guides on ISPM 15, wooden pallets and export packaging for Sri Lankan exporters and manufacturers: compliance, sizes, storage and costs.',
     url: 'https://www.ceypall.com/blog',
     images: [
       {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Blog — ISPM 15 & Export Pallet Guides | CeyPall',
     description:
-      'Expert guides on ISPM 15, wooden pallets, and export packaging for Sri Lankan exporters and manufacturers.',
+      'Practical guides on ISPM 15, wooden pallets and export packaging for Sri Lankan exporters and manufacturers: compliance, sizes, storage and costs.',
     images: ['/opengimage.jpg'],
   },
 }

@@ -9,9 +9,9 @@ import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 
 export const metadata: Metadata = {
-  title: 'Wooden Pallets Peliyagoda | ISPM 15 Pallets for Colombo Port',
+  title: 'Wooden Pallets Peliyagoda | For Colombo Port',
   description:
-    'ISPM 15 heat-treated wooden pallets delivered to Peliyagoda distribution centres and freight consolidators serving Colombo Port. IPPC-stamped, certificate included.',
+    'ISPM 15 heat-treated pallets delivered to Peliyagoda distribution centres and freight consolidators serving Colombo Port. IPPC-stamped, certificate included.',
   alternates: { canonical: 'https://www.ceypall.com/wooden-pallets-peliyagoda' },
   openGraph: {
     title: 'Wooden Pallets — Peliyagoda | CeyPall',

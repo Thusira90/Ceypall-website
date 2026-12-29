@@ -168,7 +168,7 @@ export default function AboutPage() {
                     <div className={`pb-8 ${i === arr.length - 1 ? 'pb-0' : ''}`}>
                       <span className="font-display text-sm font-semibold text-accent">{year}</span>
                       <p className="font-body text-sm font-medium text-cream mt-0.5">{label}</p>
-                      <p className="font-body text-xs text-cream/50 mt-0.5">{sub}</p>
+                      <p className="font-body text-xs text-cream/60 mt-0.5">{sub}</p>
                     </div>
                   </div>
                 ))}

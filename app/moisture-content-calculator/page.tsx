@@ -6,9 +6,10 @@ import { SchemaScript } from '@/components/ui/SchemaScript'
 import { MoistureCalculator } from '@/components/tools/MoistureCalculator'
 import { Button } from '@/components/ui/Button'
 import Link from 'next/link'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
-  title: 'Wood Moisture Content Calculator — Pallet MC for Export',
+  title: 'Wood Moisture Content Calculator for Pallets',
   description:
     'Calculate wood moisture content for export pallets. Enter weights or meter readings to check your pallet wood meets the recommended MC for ocean transit.',
   alternates: {
@@ -206,6 +207,7 @@ export default function MoistureContentCalculatorPage() {
       </section>
 
       {/* CTA */}
+      <RelatedArticles slugs={['pallet-moisture-content-guide-exporters', 'how-to-store-heat-treated-export-pallets', 'can-heat-treated-pallets-be-stored-outside']} className="section-padding cream-texture" />
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
