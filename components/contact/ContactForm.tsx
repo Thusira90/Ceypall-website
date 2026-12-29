@@ -1,12 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
 import { trackConversion, trackMetaEvent, CONVERSION_EVENTS } from '@/lib/analytics'
+import { parseQuoteQuery, describeQuote, quantityBandFor } from '@/lib/calculatorQuote'
 
 // Quantity bands — the single strongest qualifier on this form. Values are
 // ASCII-safe for analytics params; labels are en-dashed for display.
@@ -38,10 +39,12 @@ const QUANTITY_VALUES = QUANTITY_BANDS.map((b) => b.value) as unknown as [
 ]
 
 const schema = z.object({
-  name: z.string().min(2, 'Please enter your name'),
+  name: z.string().trim().min(2, 'Please enter your name').max(120, 'Please keep your name under 120 characters'),
   phone: z
     .string()
+    .trim()
     .min(6, 'Please enter your phone number')
+    .max(40, 'Please enter a valid phone number')
     .regex(/^[\d+\s\-()]+$/, 'Please enter a valid phone number'),
   palletUse: z.enum(['export', 'storage', 'unsure'], {
     errorMap: () => ({ message: 'Please select a pallet use' }),
@@ -49,34 +52,59 @@ const schema = z.object({
   quantity: z.enum(QUANTITY_VALUES, {
     errorMap: () => ({ message: 'Please select a quantity band' }),
   }),
-  industry: z.enum([...INDUSTRIES] as unknown as [string, ...string[]], {
-    errorMap: () => ({ message: 'Please select an industry' }),
-  }),
-  company: z.string().optional(),
+  industry: z
+    .enum([...INDUSTRIES] as unknown as [string, ...string[]])
+    .optional()
+    .or(z.literal('')),
+  company: z.string().max(160, 'Please keep the company name under 160 characters').optional(),
   email: z
     .string()
     .email('Please enter a valid email address')
+    .max(200, 'Please enter a shorter email address')
     .optional()
     .or(z.literal('')),
-  location: z.string().optional(),
-  message: z.string().optional(),
-  website: z.string().max(0).optional(),
+  location: z.string().max(200, 'Please keep the location under 200 characters').optional(),
+  message: z.string().max(4000, 'Please keep your message under 4,000 characters').optional(),
+  // Honeypot: never validated here. If a browser autofills it, blocking the
+  // submit would leave a real visitor stuck with no message; the server
+  // drops filled honeypots instead.
+  website: z.string().optional(),
 })
 
 type FormValues = z.infer<typeof schema>
 
-export function ContactForm() {
+type ContactFormProps = {
+  /** Analytics label for where the form sits (e.g. 'contact', 'quote-landing'). */
+  formLocation?: string
+  /** Compact mode shows only the four qualifying fields — for ad landing pages. */
+  compact?: boolean
+}
+
+export function ContactForm({ formLocation = 'contact', compact = false }: ContactFormProps = {}) {
   const [submitted, setSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
+  const [leadSource, setLeadSource] = useState<string | null>(null)
 
   const {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
   })
+
+  // Prefill from a container-calculator link (/contact?source=container-calculator&...).
+  // Read from window.location rather than useSearchParams so the page can stay static.
+  useEffect(() => {
+    const quote = parseQuoteQuery(window.location.search)
+    if (!quote) return
+    setLeadSource('container_calculator')
+    setValue('message', describeQuote(quote))
+    setValue('quantity', quantityBandFor(quote.total))
+    setValue('palletUse', 'export')
+  }, [setValue])
 
   const onSubmit = async (data: FormValues) => {
     setSubmitError(null)
@@ -92,10 +120,11 @@ export function ContactForm() {
       }
       setSubmitted(true)
       trackConversion(CONVERSION_EVENTS.formSubmit, {
-        form_location: 'contact',
+        form_location: formLocation,
         pallet_use: data.palletUse,
         quantity_band: data.quantity,
-        industry: data.industry,
+        industry: data.industry || 'not_specified',
+        lead_source: leadSource || 'none',
       })
       trackMetaEvent('Lead', { content_name: 'Quote Request' })
     } catch (err) {
@@ -279,10 +308,13 @@ export function ContactForm() {
         </div>
       </div>
 
-      {/* Industry (required) */}
+      {!compact && (
+      <>
+      {/* Industry (optional) */}
       <div>
         <label htmlFor="industry" className="form-label">
-          Industry <span className="text-accent">*</span>
+          Industry{' '}
+          <span className="text-charcoal/40 font-normal">(optional)</span>
         </label>
         <div className="relative">
           <select
@@ -294,7 +326,7 @@ export function ContactForm() {
             defaultValue=""
             {...register('industry')}
           >
-            <option value="" disabled>
+            <option value="">
               Select your industry
             </option>
             {INDUSTRIES.map((industry) => (
@@ -388,13 +420,33 @@ export function ContactForm() {
           {...register('message')}
         />
       </div>
+      </>
+      )}
 
       <Button type="submit" variant="primary" size="lg" disabled={isSubmitting} className="w-full sm:w-auto justify-center">
         {isSubmitting ? 'Sending…' : 'Send enquiry →'}
       </Button>
 
       {submitError && (
-        <p className="font-body text-sm text-red-500">{submitError}</p>
+        <div role="alert" className="font-body text-sm text-red-600 space-y-1">
+          <p>{submitError}</p>
+          <p className="text-charcoal/70">
+            You can also reach us directly on{' '}
+            <a
+              href="https://wa.me/94714711417?text=Hi%20CeyPall%2C%20I%20tried%20the%20quote%20form%20but%20it%20didn%27t%20send.%20I%20need%20a%20pallet%20quote."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent underline underline-offset-2"
+            >
+              WhatsApp
+            </a>{' '}
+            or by calling{' '}
+            <a href="tel:+94714711417" className="text-accent underline underline-offset-2">
+              071 471 1417
+            </a>
+            .
+          </p>
+        </div>
       )}
 
       <p className="font-body text-xs text-charcoal/40">

@@ -35,8 +35,8 @@ export function Hero() {
           {/* Left: copy */}
           <div>
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 16 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="font-body text-xs font-semibold tracking-[0.18em] uppercase text-accent mb-6"
             >
@@ -49,22 +49,23 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="font-display text-display-xl text-cream leading-[1.08] tracking-tight text-balance mb-6"
             >
-              Export-Ready Pallets, Built For Global Standards.
+              Wooden Pallet Manufacturer in Sri Lanka — ISPM&nbsp;15 Export-Ready.
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
               className="font-body text-base text-cream/75 leading-relaxed max-w-lg mb-10"
             >
               Heat-treated, IPPC-stamped wooden pallets for Sri Lankan exporters, freight forwarders,
-              and manufacturers. Custom sizes. Island-wide delivery. ISPM&nbsp;15 compliant.
+              and manufacturers. No minimum order — one pallet to a full container. Custom sizes.
+              Island-wide delivery in 3–5 days.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 16 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-wrap gap-3"
             >
@@ -108,7 +109,7 @@ export function Hero() {
               </div>
               <div>
                 <p className="font-body text-xs font-semibold text-cream">IPPC Registered</p>
-                <p className="font-body text-xs text-cream/50">National Plant Quarantine Service, Sri Lanka</p>
+                <p className="font-body text-xs text-cream/60">National Plant Quarantine Service, Sri Lanka</p>
               </div>
             </div>
           </motion.div>

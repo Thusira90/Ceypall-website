@@ -6,15 +6,16 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { Button } from '@/components/ui/Button'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
-  title: 'Wooden Pallets Sri Lanka — ISPM 15 Certified, Island-Wide',
+  title: 'Wooden Pallets Sri Lanka — ISPM 15, Island-Wide',
   description:
     'Wooden pallets Sri Lanka: ISPM 15 certified, IPPC-stamped, heat treated in Kochchikade. Delivered to every BOI EPZ, industrial estate and port island-wide.',
   twitter: {
     description:
       'CeyPall delivers ISPM 15 certified, IPPC-stamped wooden pallets to every BOI Export Processing Zone, industrial estate, and port hub across Sri Lanka. Heat treated at our Kochchikade facility. Island-wide delivery.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
   openGraph: {
     title: 'ISPM 15 Wooden Pallets — Island-Wide Delivery Across Sri Lanka | CeyPall (Pvt) Ltd',
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     url: 'https://www.ceypall.com/wooden-pallets-sri-lanka',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -37,21 +38,14 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': 'https://www.ceypall.com/#business',
-  name: 'CeyPall (Pvt) Ltd — Island-Wide Pallet Delivery Sri Lanka',
+  '@type': 'Service',
+  '@id': 'https://www.ceypall.com/wooden-pallets-sri-lanka#service',
+  name: 'Island-wide wooden pallet supply — Sri Lanka',
+  serviceType: 'Wooden pallet manufacturing and supply',
+  provider: { '@id': 'https://www.ceypall.com/#local-business' },
   description:
     'CeyPall delivers ISPM 15 certified, IPPC-stamped heat treated wooden pallets to all BOI Export Processing Zones, industrial estates, port hubs, and tea regions across Sri Lanka. Manufactured at Kochchikade.',
   url: 'https://www.ceypall.com/wooden-pallets-sri-lanka',
-  telephone: ['+94714711417', '+94769494944', '+94312277752'],
-  email: 'office@ceypall.com',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '1088, Colombo Road, Daluwakotuwa',
-    addressLocality: 'Kochchikade',
-    postalCode: '11540',
-    addressCountry: 'LK',
-  },
   areaServed: { '@type': 'Country', name: 'Sri Lanka' },
 }
 
@@ -529,6 +523,7 @@ export default function WoodenPalletsSriLankaPage() {
       </section>
 
       {/* ── Related pages ─────────────────────────────────────────────── */}
+      <RelatedArticles slugs={['vacuum-pressure-impregnated-vs-heat-treated-pallets', 'how-to-choose-pallet-supplier-sri-lanka', 'pallet-storage-handling-best-practices']} />
       <RelatedLinks
         links={[
           { href: '/wooden-pallets-colombo', title: 'Pallets in Colombo', description: 'Supply to Colombo port exporters and Western Province warehouses.' },
@@ -542,14 +537,14 @@ export default function WoodenPalletsSriLankaPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h2 className="font-display text-2xl text-white">
+            <h2 className="font-display text-2xl text-charcoal">
               Need pallets delivered anywhere in Sri Lanka?
             </h2>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               Send us your zone, quantity, and required date — we&apos;ll confirm quickly.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

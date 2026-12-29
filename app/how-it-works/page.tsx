@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     url: 'https://www.ceypall.com/how-it-works',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: 'How It Works — Our Pallet Manufacturing Process | CeyPall',
     description:
       'From timber sourcing to IPPC stamping — how CeyPall manufactures ISPM 15-certified pallets.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -301,12 +301,12 @@ export default function HowItWorksPage() {
       <section className="section-padding-sm py-16 bg-accent">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Ready to place an order?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Ready to place an order?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               We&apos;ll handle the rest — certified, stamped, and delivered.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

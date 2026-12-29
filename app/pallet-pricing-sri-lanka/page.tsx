@@ -6,22 +6,22 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 
 export const metadata: Metadata = {
-  title: 'Wooden Pallet Prices Sri Lanka — Rs 2,500 to Rs 8,500',
+  title: 'Wooden Pallet Prices Sri Lanka: From Rs 1,850',
   description:
-    'Wooden pallet prices in Sri Lanka range from Rs 2,500 to Rs 8,500 per pallet, depending on size, treatment (HT or VPI), volume and delivery. Get a CeyPall quote.',
+    'CeyPall wooden pallets in Sri Lanka start from Rs 1,850 per pallet, depending on size, treatment (HT or VPI), volume and delivery. Get a CeyPall quote.',
   twitter: {
     description:
-      'Wooden pallet prices in Sri Lanka range from Rs 2,500 to Rs 8,500 per pallet, depending on size, treatment, volume and delivery. Get a quote from CeyPall.',
-    images: ['/OPENGIMAGE.jpg'],
+      'CeyPall wooden pallets in Sri Lanka start from Rs 1,850 per pallet, depending on size, treatment, volume and delivery. Get a quote from CeyPall.',
+    images: ['/opengimage.jpg'],
   },
   openGraph: {
-    title: 'Wooden Pallet Prices Sri Lanka — Rs 2,500 to Rs 8,500 | CeyPall (Pvt) Ltd',
+    title: 'Wooden Pallet Prices Sri Lanka: From Rs 1,850 | CeyPall (Pvt) Ltd',
     description:
-      'Wooden pallet prices in Sri Lanka range from Rs 2,500 to Rs 8,500 per pallet, depending on size, treatment, volume and delivery. Get a quote from CeyPall.',
+      'CeyPall wooden pallets in Sri Lanka start from Rs 1,850 per pallet, depending on size, treatment, volume and delivery. Get a quote from CeyPall.',
     url: 'https://www.ceypall.com/pallet-pricing-sri-lanka',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -42,7 +42,7 @@ const faqJsonLd = {
       name: 'How much do wooden pallets cost in Sri Lanka?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Wooden pallets in Sri Lanka typically cost between Rs 2,500 and Rs 8,500 per pallet. Six factors determine where inside that range a specific order lands: (1) pallet dimensions and load specification, (2) timber species, (3) treatment type (heat treatment or VPI), (4) order volume, (5) delivery location, and (6) lead time. Contact CeyPall at +94 714 711 417 for a quote specific to your requirements.',
+        text: 'CeyPall wooden pallets start from Rs 1,850 per pallet. Six factors determine what a specific order costs: (1) pallet dimensions and load specification, (2) timber species, (3) treatment type (heat treatment or VPI), (4) order volume, (5) delivery location, and (6) lead time. Contact CeyPall at +94 714 711 417 for a quote specific to your requirements.',
       },
     },
     {
@@ -66,7 +66,7 @@ const faqJsonLd = {
       name: 'What is the minimum order quantity at CeyPall?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Contact CeyPall directly at +94 714 711 417 to discuss minimum order quantities for your specific pallet size and treatment type. We supply both one-off orders and ongoing contracts.',
+        text: 'There is no minimum order — CeyPall supplies anything from a single pallet to a full container load, plus recurring contracts. Larger volumes lower the per-pallet price. Call or WhatsApp +94 714 711 417 for a quote.',
       },
     },
     {
@@ -97,7 +97,7 @@ const productJsonLd = {
     'ISPM 15 heat-treated, IPPC-stamped wooden export pallets and vacuum pressure impregnated (VPI) warehouse pallets, manufactured in Sri Lanka by CeyPall (Pvt) Ltd.',
   brand: { '@type': 'Brand', name: 'CeyPall' },
   category: 'Wooden pallets',
-  image: 'https://www.ceypall.com/OPENGIMAGE.jpg',
+  image: 'https://www.ceypall.com/opengimage.jpg',
   manufacturer: {
     '@type': 'Organization',
     name: 'CeyPall (Pvt) Ltd',
@@ -106,8 +106,7 @@ const productJsonLd = {
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'LKR',
-    lowPrice: '2500',
-    highPrice: '8500',
+    lowPrice: '1850',
     availability: 'https://schema.org/InStock',
     areaServed: { '@type': 'Country', name: 'Sri Lanka' },
     seller: {
@@ -162,7 +161,7 @@ const faqs = [
   {
     question: 'How much do wooden pallets cost in Sri Lanka?',
     answer:
-      'Wooden pallets in Sri Lanka typically cost between Rs 2,500 and Rs 8,500 per pallet. Six factors determine where inside that range a specific order lands: (1) pallet dimensions and load specification, (2) timber species, (3) treatment type (heat treatment or VPI), (4) order volume, (5) delivery location, and (6) lead time. Contact CeyPall on +94 714 711 417 for a quote specific to your requirements.',
+      'CeyPall wooden pallets start from Rs 1,850 per pallet. Six factors determine what a specific order costs: (1) pallet dimensions and load specification, (2) timber species, (3) treatment type (heat treatment or VPI), (4) order volume, (5) delivery location, and (6) lead time. Contact CeyPall on +94 714 711 417 for a quote specific to your requirements.',
   },
   {
     question: 'Are heat treated pallets more expensive than untreated pallets?',
@@ -177,7 +176,7 @@ const faqs = [
   {
     question: 'What is the minimum order quantity at CeyPall?',
     answer:
-      'Contact CeyPall directly at +94 714 711 417 to discuss minimum order quantities for your specific pallet size and treatment type. We supply both one-off orders and ongoing contracts.',
+      'There is no minimum order — CeyPall supplies anything from a single pallet to a full container load, plus recurring contracts. Larger volumes lower the per-pallet price. Call or WhatsApp +94 714 711 417 for a quote.',
   },
   {
     question: 'Is VPI treatment more expensive than heat treatment?',
@@ -202,14 +201,15 @@ export default function PalletPricingSriLankaPage() {
                 Pricing Guide · Sri Lanka
               </p>
               <h1 className="font-display text-display-lg text-cream">
-                Wooden Pallet Prices in Sri Lanka — Rs 2,500 to Rs 8,500.
+                Wooden Pallet Prices in Sri Lanka — From Rs 1,850.
               </h1>
               <span className="block w-10 h-0.5 bg-accent mt-4 mb-5" />
               <p className="font-body text-base text-cream/80 leading-relaxed mb-8">
-                Wooden pallets in Sri Lanka typically cost between{' '}
-                <strong className="text-cream">Rs 2,500 and Rs 8,500 per pallet</strong>, depending on
+                CeyPall wooden pallets start from{' '}
+                <strong className="text-cream">Rs 1,850 per pallet</strong>, depending on
                 size, treatment (heat treatment or VPI), order volume and delivery location. See the
-                price bands below, or contact us for an exact quote for your specification.
+                pricing factors below, or contact us for an exact quote for your specification.{' '}
+                <strong className="text-cream">No minimum order</strong> — from a single pallet to a full container.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Button href="/contact" variant="primary" size="lg">
@@ -228,7 +228,7 @@ export default function PalletPricingSriLankaPage() {
       <section className="section-padding cream-texture">
         <div className="container-content">
           <AnswerBlock question="In short: how much do wooden pallets cost in Sri Lanka?">
-            Wooden pallets in Sri Lanka typically cost between <strong>Rs 2,500 and Rs 8,500 per pallet</strong>. Six factors determine where inside that range your quote lands: <strong>pallet dimensions</strong>, <strong>timber species</strong>, <strong>treatment type</strong> (heat treatment or VPI), <strong>order volume</strong>, <strong>delivery location</strong>, and <strong>lead time</strong>.
+            CeyPall wooden pallets start from <strong>Rs 1,850 per pallet</strong>. Six factors determine what your quote comes to: <strong>pallet dimensions</strong>, <strong>timber species</strong>, <strong>treatment type</strong> (heat treatment or VPI), <strong>order volume</strong>, <strong>delivery location</strong>, and <strong>lead time</strong>.
           </AnswerBlock>
 
           <FadeUp>
@@ -237,9 +237,9 @@ export default function PalletPricingSriLankaPage() {
                 Direct answer
               </p>
               <p className="font-body text-base text-cream/90 leading-relaxed mb-6">
-                Wooden pallets manufactured in Sri Lanka typically cost between{' '}
-                <strong className="text-accent">Rs 2,500 and Rs 8,500 per pallet</strong>. Where a
-                given order sits inside that range is determined by six factors:
+                CeyPall wooden pallets start from{' '}
+                <strong className="text-accent">Rs 1,850 per pallet</strong>. Where a
+                given order lands above that is determined by six factors:
               </p>
               <ul className="font-body text-sm text-cream/85 leading-relaxed space-y-2 mb-6 list-none">
                 <li className="flex gap-3">
@@ -292,7 +292,7 @@ export default function PalletPricingSriLankaPage() {
                 title="6 Factors That Determine Wooden Pallet Pricing in Sri Lanka"
               />
               <p className="font-body text-sm text-charcoal/70 leading-relaxed mt-4 max-w-2xl">
-                Where a specific order lands inside the Rs 2,500 – Rs 8,500 range depends on the six
+                Where a specific order lands above the Rs 1,850 starting price depends on the six
                 factors below.
               </p>
             </div>
@@ -398,14 +398,14 @@ export default function PalletPricingSriLankaPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h2 className="font-display text-2xl text-white">
+            <h2 className="font-display text-2xl text-charcoal">
               Ready to get a pallet price for your requirements?
             </h2>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               Send us your size, quantity, treatment type, and delivery location — we&apos;ll quote quickly.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a Quote →
           </Button>
         </div>

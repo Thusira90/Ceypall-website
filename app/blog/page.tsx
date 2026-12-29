@@ -8,18 +8,18 @@ import { SchemaScript } from '@/components/ui/SchemaScript'
 export const metadata: Metadata = {
   title: 'Blog — ISPM 15 & Export Pallet Guides',
   description:
-    'Expert guides on ISPM 15, wooden pallets, and export packaging for Sri Lankan exporters and manufacturers.',
+    'Practical guides on ISPM 15, wooden pallets and export packaging for Sri Lankan exporters and manufacturers: compliance, sizes, storage and costs.',
   alternates: {
     canonical: 'https://www.ceypall.com/blog',
   },
   openGraph: {
     title: 'Blog — ISPM 15 & Export Pallet Guides | CeyPall',
     description:
-      'Expert guides on ISPM 15, wooden pallets, and export packaging for Sri Lankan exporters and manufacturers.',
+      'Practical guides on ISPM 15, wooden pallets and export packaging for Sri Lankan exporters and manufacturers: compliance, sizes, storage and costs.',
     url: 'https://www.ceypall.com/blog',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Blog — ISPM 15 & Export Pallet Guides | CeyPall',
     description:
-      'Expert guides on ISPM 15, wooden pallets, and export packaging for Sri Lankan exporters and manufacturers.',
-    images: ['/OPENGIMAGE.jpg'],
+      'Practical guides on ISPM 15, wooden pallets and export packaging for Sri Lankan exporters and manufacturers: compliance, sizes, storage and costs.',
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -125,7 +125,7 @@ export default function BlogPage() {
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-body font-semibold text-sm px-6 py-3 transition-colors duration-200"
+                className="inline-flex items-center gap-2 bg-accent hover:bg-accent-light text-charcoal font-body font-semibold text-sm px-6 py-3 transition-colors duration-200"
               >
                 Get a quote →
               </Link>

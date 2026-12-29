@@ -51,7 +51,7 @@ const bodySchema = z.object({
   phone: z.string().trim().min(6).max(40).regex(/^[\d+\s\-()]+$/),
   palletUse: z.enum(['export', 'storage', 'unsure']),
   quantity: z.enum(QUANTITY_VALUES),
-  industry: z.enum(INDUSTRY_VALUES),
+  industry: z.enum(INDUSTRY_VALUES).optional().or(z.literal('')),
   company: z.string().trim().max(160).optional().or(z.literal('')),
   email: z
     .union([z.string().trim().email().max(200), z.literal('')])
@@ -60,7 +60,7 @@ const bodySchema = z.object({
   message: z.string().trim().max(4000).optional().or(z.literal('')),
   // Honeypot — legitimate users leave this empty. Bots that fill every field
   // trip the trap and we drop the request silently.
-  website: z.string().max(0).optional().or(z.literal('')),
+  website: z.string().max(500).optional().or(z.literal('')),
 })
 
 export async function POST(req: NextRequest) {
@@ -122,11 +122,18 @@ export async function POST(req: NextRequest) {
     phone: escapeHtml(phone),
     palletUseLabel: escapeHtml(palletUseLabel),
     quantityLabel: escapeHtml(quantityLabel),
-    industry: escapeHtml(industry),
+    industry: escapeHtml(industry || 'Not specified'),
     company: escapeHtml(company),
     email: escapeHtml(email),
     location: escapeHtml(location),
     message: escapeHtml(message),
+  }
+
+  const REQUIRED_SMTP_ENV = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'SMTP_FROM', 'SMTP_TO'] as const
+  const missingEnv = REQUIRED_SMTP_ENV.filter((k) => !process.env[k])
+  if (missingEnv.length > 0) {
+    console.error('[contact/route] missing SMTP env vars:', missingEnv.join(', '))
+    return NextResponse.json({ error: 'Failed to send email. Please try again.' }, { status: 500 })
   }
 
   const transporter = nodemailer.createTransport({

@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 
 export const metadata: Metadata = {
-  title: 'Pallets for Rubber Export Sri Lanka | ISPM 15 Certified',
+  title: 'Pallets for Rubber Export Sri Lanka | ISPM 15',
   description:
     'ISPM 15 heat-treated pallets for Sri Lankan rubber exporters. Heavy-duty for crepe rubber, RSS sheets, and latex. IPPC stamped, island-wide delivery.',
   alternates: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: 'https://www.ceypall.com/pallets-for-rubber-export',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: 'Pallets for Rubber Export Sri Lanka | CeyPall',
     description:
       'ISPM 15 certified pallets for rubber exporters. Heavy-duty construction, IPPC stamped, treatment certificates.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -251,7 +251,7 @@ export default function PalletsForRubberExportPage() {
                   <h3 className="font-display text-base font-semibold text-cream mb-2">
                     {market}
                   </h3>
-                  <p className="font-body text-xs text-cream/50">{notes}</p>
+                  <p className="font-body text-xs text-cream/60">{notes}</p>
                 </div>
               ))}
             </div>
@@ -335,12 +335,12 @@ export default function PalletsForRubberExportPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Need heavy-duty pallets for rubber export?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Need heavy-duty pallets for rubber export?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               ISPM 15 certified, reinforced construction, delivered to rubber-producing regions.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

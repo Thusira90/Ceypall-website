@@ -9,13 +9,13 @@ import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 
 export const metadata: Metadata = {
-  title: 'Industrial Pallets Sri Lanka | Heavy-Duty Wooden Pallets',
+  title: 'Industrial & Heavy-Duty Pallets Sri Lanka',
   description:
     'Heavy-duty industrial wooden pallets from CeyPall, Sri Lanka — load-rated, ISPM 15 heat treated or VPI-treated for long-term storage. Island-wide delivery.',
   twitter: {
     description:
       'Heavy-duty industrial wooden pallets manufactured in Sri Lanka. Load-rated for machinery, drums and heavy cargo. ISPM 15 heat treated or VPI-treated. Island-wide delivery.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
   alternates: {
     canonical: 'https://www.ceypall.com/industrial-pallets-sri-lanka',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     url: 'https://www.ceypall.com/industrial-pallets-sri-lanka',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 const speakableJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Industrial Pallets Sri Lanka | Heavy-Duty Wooden Pallets',
+  name: 'Industrial & Heavy-Duty Pallets Sri Lanka',
   url: 'https://www.ceypall.com/industrial-pallets-sri-lanka',
   speakable: {
     '@type': 'SpeakableSpecification',
@@ -55,14 +55,13 @@ const productJsonLd = {
   name: 'Heavy-Duty Industrial Wooden Pallet',
   description:
     'Load-rated industrial wooden pallet manufactured in Sri Lanka for heavy cargo, manufacturing and warehousing. Reinforced deck boards and stringers. ISPM 15 heat treated for export or vacuum pressure impregnated for long-term storage.',
-  image: 'https://www.ceypall.com/Storage.png',
+  image: 'https://www.ceypall.com/storage.png',
   brand: { '@type': 'Brand', name: 'CeyPall' },
   category: 'Wooden Pallets',
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'LKR',
-    lowPrice: '2450.00',
-    highPrice: '8750.00',
+    lowPrice: '1850.00',
     availability: 'https://schema.org/InStock',
     url: 'https://www.ceypall.com/industrial-pallets-sri-lanka',
     seller: { '@id': 'https://www.ceypall.com/#organization' },
@@ -249,7 +248,7 @@ export default function IndustrialPalletsSriLankaPage() {
             <FadeUp delay={0.12}>
               <div className="aspect-[4/3] relative overflow-hidden">
                 <Image
-                  src="/Storage.png"
+                  src="/storage.png"
                   alt="Heavy-duty industrial wooden pallets in warehouse storage, manufactured by CeyPall in Sri Lanka"
                   fill
                   className="object-cover"
@@ -436,18 +435,18 @@ export default function IndustrialPalletsSriLankaPage() {
         <div className="container-content">
           <FadeUp>
             <div className="max-w-2xl mx-auto text-center">
-              <h2 className="font-display text-display-md text-white">Order Industrial Pallets from CeyPall</h2>
-              <span className="block w-10 h-0.5 bg-white/40 mt-4 mb-5 mx-auto" />
-              <p className="font-body text-base text-white/80 leading-relaxed mb-8">
+              <h2 className="font-display text-display-md text-charcoal">Order Industrial Pallets from CeyPall</h2>
+              <span className="block w-10 h-0.5 bg-charcoal/40 mt-4 mb-5 mx-auto" />
+              <p className="font-body text-base text-charcoal/90 leading-relaxed mb-8">
                 Heavy-duty, load-rated wooden pallets —{' '}
-                <Link href="/heat-treated-pallets" className="text-white underline underline-offset-2 hover:text-white/80 transition-colors">
+                <Link href="/heat-treated-pallets" className="text-charcoal underline underline-offset-2 hover:decoration-2 transition-colors">
                   heat treated
                 </Link>{' '}
                 for export or VPI-treated for storage. Manufactured in Sri Lanka, delivered island-wide.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Button href="/contact" variant="outline-light" size="lg">Request a quotation →</Button>
-                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-white/90 hover:text-white transition-colors duration-200">
+                <Button href="/contact" variant="outline-dark" size="lg">Request a quotation →</Button>
+                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-charcoal/90 hover:text-charcoal transition-colors duration-200">
                   <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none">
                     <path d="M3 2h3l1 3-1.5 1.5c.9 1.8 2.2 3.1 4 4L11 9l3 1v3a1 1 0 01-1 1C5.4 14 2 10.6 2 3a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>

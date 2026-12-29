@@ -210,11 +210,11 @@ export function SpecificationCalculator() {
         <div className="mt-8">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-body font-semibold text-sm px-6 py-3 transition-colors duration-200"
+            className="inline-flex items-center gap-2 bg-accent hover:bg-accent-light text-charcoal font-body font-semibold text-sm px-6 py-3 transition-colors duration-200"
           >
             Confirm this spec with CeyPall →
           </Link>
-          <p className="font-body text-xs text-cream/50 mt-3">
+          <p className="font-body text-xs text-cream/60 mt-3">
             Indicative recommendation only. Final specification is confirmed by our engineering team against your exact cargo and handling profile.
           </p>
         </div>

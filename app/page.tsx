@@ -8,6 +8,30 @@ import { QuoteCTA } from '@/components/home/QuoteCTA'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 import { FaqSection } from '@/components/ui/FaqSection'
 import { AnswerBlock } from '@/components/ui/AnswerBlock'
+import { RelatedLinks } from '@/components/ui/RelatedLinks'
+
+const hubLinks = [
+  {
+    href: '/wooden-pallets-sri-lanka',
+    title: 'Wooden Pallets Sri Lanka',
+    description: 'ISPM 15 wooden pallets delivered island-wide — EPZs, ports, industrial estates and tea regions.',
+  },
+  {
+    href: '/pallet-supplier-sri-lanka',
+    title: 'Pallet Supplier Sri Lanka',
+    description: 'Recurring wholesale pallet supply for factories, warehouses and exporters, any quantity.',
+  },
+  {
+    href: '/export-pallet-manufacturer-sri-lanka',
+    title: 'Export Pallets Sri Lanka',
+    description: 'Heat-treated, IPPC-stamped export pallets with an NPQS treatment certificate for every order.',
+  },
+  {
+    href: '/heat-treated-pallets',
+    title: 'Heat Treated Pallets',
+    description: 'ISPM 15 heat treatment to 56°C core for 30 minutes, done on site in Kochchikade.',
+  },
+]
 
 const homeFaqs = [
   {
@@ -122,20 +146,20 @@ export const metadata: Metadata = {
     absolute: 'ISPM 15 Wooden Pallet Manufacturer Sri Lanka | CeyPall',
   },
   description:
-    'NPQS-registered ISPM 15 pallet manufacturer in Sri Lanka. Heat-treated to 56°C, IPPC-stamped, treatment certificate included. Custom sizes, island-wide delivery.',
+    'NPQS-registered ISPM 15 pallet manufacturer in Sri Lanka. Heat-treated to 56°C, IPPC-stamped, with treatment certificate. Custom sizes, island-wide delivery.',
   alternates: {
     canonical: 'https://www.ceypall.com',
   },
   openGraph: {
     title: 'ISPM 15 Wooden Pallet Manufacturer Sri Lanka | CeyPall',
     description:
-      'NPQS-registered ISPM 15 pallet manufacturer in Sri Lanka. Heat-treated to 56°C, IPPC-stamped, treatment certificate included. Custom sizes, island-wide delivery.',
+      'NPQS-registered ISPM 15 pallet manufacturer in Sri Lanka. Heat-treated to 56°C, IPPC-stamped, with treatment certificate. Custom sizes, island-wide delivery.',
     url: 'https://www.ceypall.com',
     siteName: 'CeyPall (Pvt) Ltd',
     type: 'website',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -146,8 +170,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'ISPM 15 Wooden Pallet Manufacturer Sri Lanka | CeyPall',
     description:
-      'NPQS-registered ISPM 15 pallet manufacturer in Sri Lanka. Heat-treated to 56°C, IPPC-stamped, treatment certificate included. Custom sizes, island-wide delivery.',
-    images: ['/OPENGIMAGE.jpg'],
+      'NPQS-registered ISPM 15 pallet manufacturer in Sri Lanka. Heat-treated to 56°C, IPPC-stamped, with treatment certificate. Custom sizes, island-wide delivery.',
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -175,6 +199,11 @@ export default function HomePage() {
       <WhyCeyPall />
       <ProductsOverview />
       <ClientsStrip />
+      <RelatedLinks
+        links={hubLinks}
+        eyebrow="Pallets across Sri Lanka"
+        title="Wooden pallet manufacturer and supplier for all of Sri Lanka"
+      />
       <FaqSection faqs={homeFaqs} className="section-padding cream-texture" />
       <QuoteCTA />
     </>

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 
-type Variant = 'primary' | 'outline' | 'outline-light'
+type Variant = 'primary' | 'outline' | 'outline-light' | 'outline-dark'
 type Size = 'sm' | 'md' | 'lg'
 
 interface ButtonProps {
@@ -17,11 +17,14 @@ interface ButtonProps {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    'bg-accent hover:bg-accent-hover text-white border-2 border-accent hover:border-accent-hover',
+    'bg-accent hover:bg-accent-light text-charcoal border-2 border-accent hover:border-accent-hover',
   outline:
     'bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-cream',
   'outline-light':
     'bg-transparent border-2 border-cream text-cream hover:bg-cream hover:text-primary',
+  // For use on gold (bg-accent) backgrounds, where white text fails contrast.
+  'outline-dark':
+    'bg-transparent border-2 border-charcoal text-charcoal hover:bg-charcoal hover:text-accent',
 }
 
 const sizeClasses: Record<Size, string> = {

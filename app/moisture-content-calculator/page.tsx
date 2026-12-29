@@ -6,9 +6,10 @@ import { SchemaScript } from '@/components/ui/SchemaScript'
 import { MoistureCalculator } from '@/components/tools/MoistureCalculator'
 import { Button } from '@/components/ui/Button'
 import Link from 'next/link'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
-  title: 'Wood Moisture Content Calculator — Pallet MC for Export',
+  title: 'Wood Moisture Content Calculator for Pallets',
   description:
     'Calculate wood moisture content for export pallets. Enter weights or meter readings to check your pallet wood meets the recommended MC for ocean transit.',
   alternates: {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     url: 'https://www.ceypall.com/moisture-content-calculator',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Wood Moisture Content Calculator | CeyPall',
     description:
       'Calculate wood moisture content for export pallets. Check if your pallet wood meets recommended MC levels for safe ocean transit.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -206,15 +207,16 @@ export default function MoistureContentCalculatorPage() {
       </section>
 
       {/* CTA */}
+      <RelatedArticles slugs={['pallet-moisture-content-guide-exporters', 'how-to-store-heat-treated-export-pallets', 'can-heat-treated-pallets-be-stored-outside']} className="section-padding cream-texture" />
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Need kiln-dried, low-MC pallets?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Need kiln-dried, low-MC pallets?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               All CeyPall pallets are kiln-dried below 15% MC — ISPM 15 certified and IPPC stamped.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

@@ -7,15 +7,16 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
   title: 'Heavy-Duty Wooden Pallets Sri Lanka | Load-Rated',
   description:
-    'Heavy-duty wooden pallets built in Sri Lanka for machinery, drums and dense cargo. Load-rated 1,500–2,000 kg+, reinforced deck and stringers. ISPM 15 or VPI-treated.',
+    'Heavy-duty wooden pallets made in Sri Lanka for machinery, drums and dense cargo. Rated 1,500–2,000 kg+, reinforced deck and stringers. ISPM 15 or VPI.',
   twitter: {
     description:
       'CeyPall heavy-duty wooden pallets — load-rated for machinery, drums and heavy industrial cargo. Manufactured in Sri Lanka, delivered island-wide.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
   alternates: {
     canonical: 'https://www.ceypall.com/heavy-duty-pallets-sri-lanka',
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
       'Heavy-duty load-rated wooden pallets for machinery, drums and dense cargo. ISPM 15 heat treated for export or VPI-treated for storage. Made in Sri Lanka.',
     url: 'https://www.ceypall.com/heavy-duty-pallets-sri-lanka',
     images: [
-      { url: '/OPENGIMAGE.jpg', width: 1200, height: 630, alt: 'CeyPall heavy-duty wooden pallets' },
+      { url: '/opengimage.jpg', width: 1200, height: 630, alt: 'CeyPall heavy-duty wooden pallets' },
     ],
   },
 }
@@ -45,14 +46,13 @@ const productJsonLd = {
   name: 'Heavy-Duty Wooden Pallet',
   description:
     'Load-rated heavy-duty wooden pallet manufactured in Sri Lanka. Reinforced deck boards and stringers for 1,500–2,000 kg+ static load. ISPM 15 heat treated or VPI-treated.',
-  image: 'https://www.ceypall.com/Storage.png',
+  image: 'https://www.ceypall.com/storage.png',
   brand: { '@type': 'Brand', name: 'CeyPall' },
   category: 'Heavy-Duty Wooden Pallets',
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'LKR',
     lowPrice: '3250.00',
-    highPrice: '8750.00',
     availability: 'https://schema.org/InStock',
     url: 'https://www.ceypall.com/heavy-duty-pallets-sri-lanka',
     seller: { '@id': 'https://www.ceypall.com/#organization' },
@@ -212,7 +212,7 @@ export default function HeavyDutyPalletsSriLankaPage() {
             <FadeUp delay={0.12}>
               <div className="aspect-[4/3] relative overflow-hidden">
                 <Image
-                  src="/Storage.png"
+                  src="/storage.png"
                   alt="Heavy-duty wooden pallets bearing industrial machinery load — manufactured by CeyPall, Sri Lanka"
                   fill
                   className="object-cover"
@@ -341,6 +341,7 @@ export default function HeavyDutyPalletsSriLankaPage() {
         </div>
       </section>
 
+      <RelatedArticles slugs={['block-pallet-vs-stringer-pallet', 'pallet-storage-handling-best-practices']} />
       <RelatedLinks
         links={[
           { href: '/industrial-pallets-sri-lanka', title: 'Industrial Pallets', description: 'Load-rated pallets across duty classes for manufacturing and warehousing.' },
@@ -354,14 +355,14 @@ export default function HeavyDutyPalletsSriLankaPage() {
         <div className="container-content">
           <FadeUp>
             <div className="max-w-2xl mx-auto text-center">
-              <h2 className="font-display text-display-md text-white">Order Heavy-Duty Pallets</h2>
-              <span className="block w-10 h-0.5 bg-white/40 mt-4 mb-5 mx-auto" />
-              <p className="font-body text-base text-white/80 leading-relaxed mb-8">
+              <h2 className="font-display text-display-md text-charcoal">Order Heavy-Duty Pallets</h2>
+              <span className="block w-10 h-0.5 bg-charcoal/40 mt-4 mb-5 mx-auto" />
+              <p className="font-body text-base text-charcoal/90 leading-relaxed mb-8">
                 Reinforced, load-rated wooden pallets — manufactured in Sri Lanka, delivered island-wide.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Button href="/contact" variant="outline-light" size="lg">Request a quotation →</Button>
-                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-white/90 hover:text-white transition-colors duration-200">
+                <Button href="/contact" variant="outline-dark" size="lg">Request a quotation →</Button>
+                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-charcoal/90 hover:text-charcoal transition-colors duration-200">
                   <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none">
                     <path d="M3 2h3l1 3-1.5 1.5c.9 1.8 2.2 3.1 4 4L11 9l3 1v3a1 1 0 01-1 1C5.4 14 2 10.6 2 3a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>

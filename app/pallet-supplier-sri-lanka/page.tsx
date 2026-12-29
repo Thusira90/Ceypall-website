@@ -11,11 +11,11 @@ import { SchemaScript } from '@/components/ui/SchemaScript'
 export const metadata: Metadata = {
   title: 'Pallet Supplier Sri Lanka | Wooden Pallet Supply',
   description:
-    'CeyPall is a manufacturer and pallet supplier in Sri Lanka — standard, custom, export and ISPM 15 heat-treated wooden pallets. Recurring supply, island-wide delivery.',
+    'Pallet manufacturer and supplier in Sri Lanka: standard, custom, export and ISPM 15 heat-treated wooden pallets. Recurring supply and island-wide delivery.',
   twitter: {
     description:
       'Buy wooden pallets from CeyPall — Sri Lanka pallet supplier and manufacturer. Standard, custom and ISPM 15 export pallets. One-off orders and recurring supply.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
   alternates: {
     canonical: 'https://www.ceypall.com/pallet-supplier-sri-lanka',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
       'Manufacturer + supplier of wooden pallets in Sri Lanka. Standard, custom, export and ISPM 15 pallets. Recurring supply and island-wide delivery.',
     url: 'https://www.ceypall.com/pallet-supplier-sri-lanka',
     images: [
-      { url: '/OPENGIMAGE.jpg', width: 1200, height: 630, alt: 'CeyPall — Sri Lanka pallet supplier' },
+      { url: '/opengimage.jpg', width: 1200, height: 630, alt: 'CeyPall — Sri Lanka pallet supplier' },
     ],
   },
 }
@@ -203,7 +203,7 @@ export default function PalletSupplierSriLankaPage() {
             <FadeUp delay={0.12}>
               <div className="aspect-[4/3] relative overflow-hidden">
                 <Image
-                  src="/Storage.png"
+                  src="/storage.png"
                   alt="Wooden pallets stacked at CeyPall factory — Sri Lanka pallet supplier"
                   fill
                   className="object-cover"
@@ -337,14 +337,14 @@ export default function PalletSupplierSriLankaPage() {
         <div className="container-content">
           <FadeUp>
             <div className="max-w-2xl mx-auto text-center">
-              <h2 className="font-display text-display-md text-white">Get a Pallet Supply Quote</h2>
-              <span className="block w-10 h-0.5 bg-white/40 mt-4 mb-5 mx-auto" />
-              <p className="font-body text-base text-white/80 leading-relaxed mb-8">
+              <h2 className="font-display text-display-md text-charcoal">Get a Pallet Supply Quote</h2>
+              <span className="block w-10 h-0.5 bg-charcoal/40 mt-4 mb-5 mx-auto" />
+              <p className="font-body text-base text-charcoal/90 leading-relaxed mb-8">
                 One-off orders or recurring supply — manufactured in Sri Lanka, delivered island-wide.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Button href="/contact" variant="outline-light" size="lg">Request a quotation →</Button>
-                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-white/90 hover:text-white transition-colors duration-200">
+                <Button href="/contact" variant="outline-dark" size="lg">Request a quotation →</Button>
+                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-charcoal/90 hover:text-charcoal transition-colors duration-200">
                   <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none">
                     <path d="M3 2h3l1 3-1.5 1.5c.9 1.8 2.2 3.1 4 4L11 9l3 1v3a1 1 0 01-1 1C5.4 14 2 10.6 2 3a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>

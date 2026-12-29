@@ -7,20 +7,20 @@ import { SchemaScript } from '@/components/ui/SchemaScript'
 import { Button } from '@/components/ui/Button'
 
 export const metadata: Metadata = {
-  title: 'Knowledge Centre — Export Pallet Guides, Tools & Resources',
+  title: 'Knowledge Centre — Export Pallet Guides & Tools',
   description:
     'Free guides, calculators, and resources for Sri Lankan exporters — ISPM 15 compliance, pallet sizes, container loading, and export packaging rules.',
   alternates: {
     canonical: 'https://www.ceypall.com/knowledge-centre',
   },
   openGraph: {
-    title: 'Knowledge Centre — Export Pallet Guides, Tools & Resources | CeyPall',
+    title: 'Knowledge Centre — Export Pallet Guides & Tools | CeyPall',
     description:
       'Free guides, calculators, and resources for Sri Lankan exporters. ISPM 15 compliance, pallet sizes, container loading, and more.',
     url: 'https://www.ceypall.com/knowledge-centre',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -29,10 +29,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Knowledge Centre — Export Pallet Guides, Tools & Resources | CeyPall',
+    title: 'Knowledge Centre — Export Pallet Guides & Tools | CeyPall',
     description:
       'Free guides, calculators, and resources for Sri Lankan exporters. ISPM 15 compliance, pallet sizes, container loading, and more.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -395,7 +395,7 @@ export default function KnowledgeCentrePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
             {[
-              { title: 'Eliminating Shipment Rejections', industry: 'Apparel & Garments', location: 'Katunayake FTZ', result: '0 rejections in 18 months' },
+              { title: 'Eliminating Shipment Rejections', industry: 'Apparel & Garments', location: 'Katunayake FTZ', result: '0 rejections since switching' },
               { title: 'Reliable Pallet Supply', industry: 'Tea Export', location: 'Nuwara Eliya', result: '98% on-time delivery' },
               { title: 'Scaling Pallet Supply', industry: 'Food Manufacturing', location: 'Biyagama EPZ', result: '600+ pallets/month' },
             ].map((study) => (
@@ -426,12 +426,12 @@ export default function KnowledgeCentrePage() {
       <section className="py-16 bg-accent">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Need pallets for your next shipment?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Need pallets for your next shipment?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               ISPM 15 compliant, heat treated, IPPC stamped — delivered island-wide.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

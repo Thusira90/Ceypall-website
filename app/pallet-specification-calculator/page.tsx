@@ -10,15 +10,15 @@ import { SpecificationCalculator } from '@/components/tools/SpecificationCalcula
 export const metadata: Metadata = {
   title: 'Pallet Specification Calculator | Board & Stringer',
   description:
-    'Enter your pallet dimensions, maximum load, entry type and application. Get an indicative CeyPall specification — board thickness, stringer, deck type and treatment.',
+    'Enter pallet dimensions, maximum load, entry type and use. Get an indicative CeyPall specification: board thickness, stringer, deck type and treatment.',
   alternates: { canonical: 'https://www.ceypall.com/pallet-specification-calculator' },
   openGraph: {
     title: 'Pallet Specification Calculator | CeyPall',
     description: 'Get an indicative pallet specification — board thickness, stringer, deck configuration and treatment — from your load and application.',
     url: 'https://www.ceypall.com/pallet-specification-calculator',
-    images: [{ url: '/OPENGIMAGE.jpg', width: 1200, height: 630, alt: 'CeyPall pallet specification calculator' }],
+    images: [{ url: '/opengimage.jpg', width: 1200, height: 630, alt: 'CeyPall pallet specification calculator' }],
   },
-  twitter: { description: 'Enter your load and application — get an indicative pallet specification from CeyPall.', images: ['/OPENGIMAGE.jpg'] },
+  twitter: { description: 'Enter your load and application — get an indicative pallet specification from CeyPall.', images: ['/opengimage.jpg'] },
 }
 
 const breadcrumbJsonLd = {

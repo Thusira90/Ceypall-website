@@ -6,9 +6,10 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
-  title: 'Pallets for Tea Export Sri Lanka | ISPM 15 Certified',
+  title: 'Pallets for Tea Export Sri Lanka | ISPM 15',
   description:
     'ISPM 15 heat-treated pallets for Sri Lankan tea exporters. Sized for tea chests, kiln-dried below 15% MC. IPPC stamped — Nuwara Eliya, Kandy, Colombo.',
   alternates: {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     url: 'https://www.ceypall.com/pallets-for-tea-export',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Pallets for Tea Export Sri Lanka | CeyPall',
     description:
       'ISPM 15 certified pallets for tea exporters. Low moisture content, bark-free, with treatment certificates for every shipment.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -257,7 +258,7 @@ export default function PalletsForTeaExportPage() {
                   <h3 className="font-display text-base font-semibold text-cream mb-1">
                     {market}
                   </h3>
-                  <p className="font-body text-xs text-cream/50 mb-3">{share}</p>
+                  <p className="font-body text-xs text-cream/60 mb-3">{share}</p>
                   <p className="font-body text-xs text-accent">{requirement}</p>
                 </div>
               ))}
@@ -332,6 +333,7 @@ export default function PalletsForTeaExportPage() {
       </section>
 
       {/* ── Related pages ─────────────────────────────────────────────── */}
+      <RelatedArticles slugs={['wooden-pallets-for-tea-export-sri-lanka', 'pallet-moisture-content-guide-exporters', 'how-to-store-heat-treated-export-pallets']} />
       <RelatedLinks
         links={[
           { href: '/heat-treated-pallets', title: 'Heat Treated Pallets', description: 'ISPM 15 heat treatment to 56°C, IPPC-stamped and export-ready.' },
@@ -345,12 +347,12 @@ export default function PalletsForTeaExportPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Need pallets for your next tea shipment?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Need pallets for your next tea shipment?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               ISPM 15 certified, kiln-dried below 15% MC, delivered to your factory.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

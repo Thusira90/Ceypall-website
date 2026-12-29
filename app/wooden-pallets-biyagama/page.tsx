@@ -12,27 +12,26 @@ import { LocalDetails } from '@/components/geo/LocalDetails'
 export const metadata: Metadata = {
   title: 'Wooden Pallets Biyagama | ISPM 15 Export Pallets',
   description:
-    'ISPM 15 heat-treated wooden pallets delivered to the Biyagama Export Processing Zone and surrounding Gampaha industrial estates. IPPC-stamped, certificate included.',
+    'ISPM 15 heat-treated pallets delivered to the Biyagama Export Processing Zone and nearby Gampaha industrial estates. IPPC-stamped, certificate included.',
   alternates: { canonical: 'https://www.ceypall.com/wooden-pallets-biyagama' },
   openGraph: {
     title: 'Wooden Pallets — Biyagama EPZ | CeyPall',
     description: 'ISPM 15 heat-treated pallets for exporters in the Biyagama Export Processing Zone. IPPC-stamped and delivered on schedule.',
     url: 'https://www.ceypall.com/wooden-pallets-biyagama',
-    images: [{ url: '/OPENGIMAGE.jpg', width: 1200, height: 630, alt: 'CeyPall pallets for Biyagama EPZ' }],
+    images: [{ url: '/opengimage.jpg', width: 1200, height: 630, alt: 'CeyPall pallets for Biyagama EPZ' }],
   },
-  twitter: { description: 'ISPM 15 pallets for the Biyagama EPZ — heat-treated, IPPC-stamped, delivered on your loading date.', images: ['/OPENGIMAGE.jpg'] },
+  twitter: { description: 'ISPM 15 pallets for the Biyagama EPZ — heat-treated, IPPC-stamped, delivered on your loading date.', images: ['/opengimage.jpg'] },
 }
 
 const localBusinessJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': 'https://www.ceypall.com/#business',
-  name: 'CeyPall (Pvt) Ltd',
+  '@type': 'Service',
+  '@id': 'https://www.ceypall.com/wooden-pallets-biyagama#service',
+  name: 'ISPM 15 wooden pallet supply — Biyagama',
+  serviceType: 'Wooden pallet manufacturing and supply',
+  provider: { '@id': 'https://www.ceypall.com/#local-business' },
   description: 'ISPM 15 wooden pallet manufacturer serving the Biyagama Export Processing Zone and Gampaha industrial estates.',
   url: 'https://www.ceypall.com/wooden-pallets-biyagama',
-  telephone: ['+94714711417', '+94769494944', '+94312277752'],
-  email: 'office@ceypall.com',
-  address: { '@type': 'PostalAddress', streetAddress: '1088, Colombo Road, Daluwakotuwa', addressLocality: 'Kochchikade', postalCode: '11540', addressCountry: 'LK' },
   areaServed: [
     { '@type': 'City', name: 'Biyagama' },
     { '@type': 'Place', name: 'Biyagama Export Processing Zone' },
@@ -106,7 +105,7 @@ export default function WoodenPalletsBiyagamaPage() {
             </FadeUp>
             <FadeUp delay={0.12}>
               <div className="aspect-[4/3] relative overflow-hidden">
-                <Image src="/Storage.png" alt="ISPM 15 pallets prepared for Biyagama EPZ exporters" fill className="object-cover" priority />
+                <Image src="/storage.png" alt="ISPM 15 pallets prepared for Biyagama EPZ exporters" fill className="object-cover" priority />
               </div>
             </FadeUp>
           </div>
@@ -200,12 +199,12 @@ export default function WoodenPalletsBiyagamaPage() {
         <div className="container-content">
           <FadeUp>
             <div className="max-w-2xl mx-auto text-center">
-              <h2 className="font-display text-display-md text-white">Order Pallets for Biyagama EPZ</h2>
-              <span className="block w-10 h-0.5 bg-white/40 mt-4 mb-5 mx-auto" />
-              <p className="font-body text-base text-white/80 leading-relaxed mb-8">ISPM 15 heat-treated pallets, IPPC-stamped and delivered on your loading date.</p>
+              <h2 className="font-display text-display-md text-charcoal">Order Pallets for Biyagama EPZ</h2>
+              <span className="block w-10 h-0.5 bg-charcoal/40 mt-4 mb-5 mx-auto" />
+              <p className="font-body text-base text-charcoal/90 leading-relaxed mb-8">ISPM 15 heat-treated pallets, IPPC-stamped and delivered on your loading date.</p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Button href="/contact" variant="outline-light" size="lg">Request a quotation →</Button>
-                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-white/90 hover:text-white transition-colors duration-200">
+                <Button href="/contact" variant="outline-dark" size="lg">Request a quotation →</Button>
+                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-charcoal/90 hover:text-charcoal transition-colors duration-200">
                   <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M3 2h3l1 3-1.5 1.5c.9 1.8 2.2 3.1 4 4L11 9l3 1v3a1 1 0 01-1 1C5.4 14 2 10.6 2 3a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   071 471 1417
                 </a>

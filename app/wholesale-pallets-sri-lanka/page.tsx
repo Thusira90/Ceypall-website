@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     url: 'https://www.ceypall.com/wholesale-pallets-sri-lanka',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — wholesale wooden pallets, Sri Lanka',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Wholesale Pallets Sri Lanka | CeyPall',
     description:
       'Wholesale, bulk ISPM 15 pallet supply for exporters and freight forwarders. Recurring schedules, island-wide delivery.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -49,7 +49,7 @@ const faqs = [
   {
     question: 'What is the minimum order for wholesale wooden pallets from CeyPall?',
     answer:
-      'CeyPall supplies orders at every scale — from single-batch trial orders through to full container-load and recurring monthly volumes. There is no fixed minimum: contact us with your target quantity, size, and delivery cadence and we will confirm pricing and lead time.',
+      'CeyPall supplies orders at every scale — from single-batch trial orders through to full container-load and recurring monthly volumes. There is no minimum order — from a single pallet to a full container. Contact us with your target quantity, size, and delivery cadence and we will confirm pricing and lead time.',
   },
   {
     question: 'Do you offer recurring or scheduled delivery for regular exporters?',
@@ -285,12 +285,12 @@ export default function WholesalePalletsPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Planning a bulk pallet order?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Planning a bulk pallet order?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               Send us your annual requirement — we&rsquo;ll build a proposal for your operation.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Discuss a bulk order →
           </Button>
         </div>

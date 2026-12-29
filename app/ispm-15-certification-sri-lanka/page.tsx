@@ -6,11 +6,12 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
   title: 'ISPM 15 Certification Sri Lanka — Exporter Guide',
   description:
-    'ISPM 15 certification in Sri Lanka explained: how the NPQS scheme works, how to source certified pallets and read an IPPC stamp. From NPQS-registered provider LK-0175.',
+    'ISPM 15 certification in Sri Lanka: how the NPQS scheme works, how to source certified pallets and read an IPPC stamp. From NPQS-registered provider LK-0175.',
   alternates: {
     canonical: 'https://www.ceypall.com/ispm-15-certification-sri-lanka',
   },
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     url: 'https://www.ceypall.com/ispm-15-certification-sri-lanka',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'ISPM 15 certification in Sri Lanka — CeyPall exporter guide',
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     title: 'ISPM 15 Certification Sri Lanka | CeyPall',
     description:
       'Complete Sri Lankan exporter guide to ISPM 15 certification, NPQS registration, and the IPPC stamp.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -304,6 +305,7 @@ export default function IspmCertificationPage() {
       </section>
 
       {/* Related */}
+      <RelatedArticles slugs={['why-shipments-get-rejected-customs-pallet-issues', 'heat-treatment-vs-methyl-bromide-fumigation', 'how-to-read-ippc-stamp']} />
       <RelatedLinks
         links={[
           { href: '/heat-treated-pallets', title: 'Heat Treated Pallets', description: 'ISPM 15 heat treatment to 56°C, IPPC-stamped and export-ready.' },
@@ -317,12 +319,12 @@ export default function IspmCertificationPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Need ISPM 15 certified pallets?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Need ISPM 15 certified pallets?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               NPQS-registered provider LK-0175. Every pallet stamped, every order documented.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

@@ -7,15 +7,16 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
   title: 'Pallet Load Capacity — How Much Can a Pallet Hold?',
   description:
-    'Wooden pallet load capacity explained — static, dynamic and racking loads, timber grade, board thickness and stringer design. Engineering guide from CeyPall, Sri Lanka.',
+    'Wooden pallet load capacity explained: static, dynamic and racking loads, timber grade, board thickness and stringer design. An engineering guide from CeyPall.',
   twitter: {
     description:
       'How much weight can a wooden pallet hold? Static vs dynamic vs racking load, and the six factors that set the rating.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
   alternates: {
     canonical: 'https://www.ceypall.com/pallet-load-capacity',
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
       'Static, dynamic and racking loads explained — plus the timber, thickness and stringer choices that determine what a wooden pallet can safely hold.',
     url: 'https://www.ceypall.com/pallet-load-capacity',
     images: [
-      { url: '/OPENGIMAGE.jpg', width: 1200, height: 630, alt: 'CeyPall pallet load capacity guide' },
+      { url: '/opengimage.jpg', width: 1200, height: 630, alt: 'CeyPall pallet load capacity guide' },
     ],
   },
 }
@@ -48,7 +49,7 @@ const articleJsonLd = {
   author: { '@id': 'https://www.ceypall.com/#organization' },
   publisher: { '@id': 'https://www.ceypall.com/#organization' },
   mainEntityOfPage: 'https://www.ceypall.com/pallet-load-capacity',
-  image: 'https://www.ceypall.com/OPENGIMAGE.jpg',
+  image: 'https://www.ceypall.com/opengimage.jpg',
   inLanguage: 'en',
 }
 
@@ -208,7 +209,7 @@ export default function PalletLoadCapacityPage() {
             <FadeUp delay={0.12}>
               <div className="aspect-[4/3] relative overflow-hidden">
                 <Image
-                  src="/Storage.png"
+                  src="/storage.png"
                   alt="Load-rated wooden pallets bearing stacked industrial cargo"
                   fill
                   className="object-cover"
@@ -307,6 +308,7 @@ export default function PalletLoadCapacityPage() {
         </div>
       </section>
 
+      <RelatedArticles slugs={['pallet-storage-handling-best-practices', 'block-pallet-vs-stringer-pallet', 'two-way-vs-four-way-pallets']} />
       <RelatedLinks
         links={[
           { href: '/heavy-duty-pallets-sri-lanka', title: 'Heavy-Duty Pallets', description: 'Load-rated pallets for machinery, drums and dense cargo.' },
@@ -320,14 +322,14 @@ export default function PalletLoadCapacityPage() {
         <div className="container-content">
           <FadeUp>
             <div className="max-w-2xl mx-auto text-center">
-              <h2 className="font-display text-display-md text-white">Need a Load-Rated Pallet?</h2>
-              <span className="block w-10 h-0.5 bg-white/40 mt-4 mb-5 mx-auto" />
-              <p className="font-body text-base text-white/80 leading-relaxed mb-8">
+              <h2 className="font-display text-display-md text-charcoal">Need a Load-Rated Pallet?</h2>
+              <span className="block w-10 h-0.5 bg-charcoal/40 mt-4 mb-5 mx-auto" />
+              <p className="font-body text-base text-charcoal/90 leading-relaxed mb-8">
                 Tell us your load, footprint and handling. We will engineer and quote the right specification.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Button href="/contact" variant="outline-light" size="lg">Request a quotation →</Button>
-                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-white/90 hover:text-white transition-colors duration-200">
+                <Button href="/contact" variant="outline-dark" size="lg">Request a quotation →</Button>
+                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-charcoal/90 hover:text-charcoal transition-colors duration-200">
                   <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none">
                     <path d="M3 2h3l1 3-1.5 1.5c.9 1.8 2.2 3.1 4 4L11 9l3 1v3a1 1 0 01-1 1C5.4 14 2 10.6 2 3a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>

@@ -6,11 +6,12 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
-  title: 'Food Grade Pallets Sri Lanka | ISPM 15 Heat Treated',
+  title: 'Food Grade Pallets Sri Lanka | Heat Treated',
   description:
-    'Food grade wooden pallets from CeyPall — heat treated to ISPM 15, no chemical residue, low moisture. Trusted by CBL Natural Foods, Akbar Brothers, and Ceylon Tea Marketing.',
+    'Food grade pallets heat treated to ISPM 15, with no chemical residue and low moisture. Trusted by CBL Natural Foods, Akbar Brothers and Ceylon Tea Marketing.',
   alternates: {
     canonical: 'https://www.ceypall.com/food-grade-pallets-sri-lanka',
   },
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     url: 'https://www.ceypall.com/food-grade-pallets-sri-lanka',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — food grade wooden pallets, Sri Lanka',
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Food Grade Pallets Sri Lanka | CeyPall',
     description:
       'Heat-treated food grade pallets — chemical-free, low moisture, ISPM 15 certified for food and beverage export.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -281,6 +282,7 @@ export default function FoodGradePalletsPage() {
       </section>
 
       {/* Related pages */}
+      <RelatedArticles slugs={['vacuum-pressure-impregnated-vs-heat-treated-pallets', 'pallet-moisture-content-guide-exporters']} />
       <RelatedLinks
         links={[
           { href: '/heat-treated-pallets', title: 'Heat Treated Pallets', description: 'ISPM 15 heat treatment to 56°C — no chemicals, universally accepted.' },
@@ -294,12 +296,12 @@ export default function FoodGradePalletsPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Need food grade pallets for your next shipment?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Need food grade pallets for your next shipment?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               Chemical-free, low moisture, ISPM 15 certified. Delivered island-wide.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

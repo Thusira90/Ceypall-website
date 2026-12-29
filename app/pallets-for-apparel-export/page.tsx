@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 
 export const metadata: Metadata = {
-  title: 'Pallets for Apparel Export Sri Lanka | ISPM 15 Certified',
+  title: 'Pallets for Apparel Export Sri Lanka | ISPM 15',
   description:
     'ISPM 15 heat-treated pallets for Sri Lankan apparel exporters. IPPC stamped, treatment certificates included. Delivery to Katunayake, Biyagama & EPZs.',
   alternates: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: 'https://www.ceypall.com/pallets-for-apparel-export',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: 'Pallets for Apparel Export Sri Lanka | CeyPall',
     description:
       'ISPM 15 certified pallets for garment exporters. IPPC stamped, treatment certificates, EPZ delivery.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -260,7 +260,7 @@ export default function PalletsForApparelExportPage() {
                   <h3 className="font-display text-base font-semibold text-cream mb-2">
                     {market}
                   </h3>
-                  <p className="font-body text-xs text-cream/50">{notes}</p>
+                  <p className="font-body text-xs text-cream/60">{notes}</p>
                 </div>
               ))}
             </div>
@@ -344,12 +344,12 @@ export default function PalletsForApparelExportPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Need pallets for your next garment shipment?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Need pallets for your next garment shipment?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               ISPM 15 certified, IPPC stamped, delivered to your EPZ.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

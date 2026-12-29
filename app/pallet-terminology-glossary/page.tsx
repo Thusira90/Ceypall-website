@@ -10,15 +10,15 @@ import { RelatedLinks } from '@/components/ui/RelatedLinks'
 export const metadata: Metadata = {
   title: 'Pallet Terminology Glossary — 50+ Terms Defined',
   description:
-    'Plain-English definitions for 50+ pallet, ISPM 15 and export packaging terms — from block pallets and chamfered boards to IPPC marks, kiln drying, dunnage and VPI.',
+    'Plain-English definitions of 50+ pallet, ISPM 15 and export packaging terms, from block pallets and chamfered boards to IPPC marks, kiln drying and VPI.',
   alternates: { canonical: 'https://www.ceypall.com/pallet-terminology-glossary' },
   openGraph: {
     title: 'Pallet Terminology Glossary | CeyPall',
     description: 'Plain-English definitions for 50+ pallet, ISPM 15 and export packaging terms used by Sri Lankan exporters and freight forwarders.',
     url: 'https://www.ceypall.com/pallet-terminology-glossary',
-    images: [{ url: '/OPENGIMAGE.jpg', width: 1200, height: 630, alt: 'CeyPall pallet terminology glossary' }],
+    images: [{ url: '/opengimage.jpg', width: 1200, height: 630, alt: 'CeyPall pallet terminology glossary' }],
   },
-  twitter: { description: 'Plain-English definitions for 50+ pallet, ISPM 15 and export packaging terms.', images: ['/OPENGIMAGE.jpg'] },
+  twitter: { description: 'Plain-English definitions for 50+ pallet, ISPM 15 and export packaging terms.', images: ['/opengimage.jpg'] },
 }
 
 type Term = { term: string; definition: string; related?: string[] }
@@ -83,7 +83,7 @@ const terms: Term[] = [
 
   { term: 'One-way pallet (export pallet)', definition: 'A pallet built for a single journey — from the manufacturer, through export, to the destination — where it is typically discarded, recycled, or entered into a local pool. Most Sri Lankan export pallets are one-way pallets.' },
   { term: 'Returnable pallet', definition: 'A durable pallet designed to be reused many times. Common in closed-loop supply chains and pool systems like EPAL and CHEP. Rare in Sri Lankan export contexts because the return logistics are usually uneconomic.' },
-  { term: 'Container', definition: 'A standard ISO shipping container. The most common sizes for Sri Lankan exports are the 20-foot (holds roughly 10–11 pallets on a single layer) and 40-foot (roughly 20–24 pallets).', related: ['Container rain (container sweat)'] },
+  { term: 'Container', definition: 'A standard ISO shipping container. The most common sizes for Sri Lankan exports are the 20-foot (holds 9–11 pallets on a single layer) and 40-foot (20–23 pallets).', related: ['Container rain (container sweat)'] },
   { term: 'High cube (HC)', definition: 'A 40-foot shipping container with about 30 cm of additional internal height compared to a standard 40-foot container. Often used to accommodate a second stacked pallet layer.' },
 ]
 
@@ -161,7 +161,7 @@ export default function PalletTerminologyGlossaryPage() {
                   <a
                     key={L}
                     href={`#letter-${L}`}
-                    className="inline-flex items-center justify-center w-9 h-9 border border-cream/25 text-cream/85 hover:bg-accent hover:text-white hover:border-accent transition-colors duration-150 font-body text-sm font-semibold"
+                    className="inline-flex items-center justify-center w-9 h-9 border border-cream/25 text-cream/85 hover:bg-accent hover:text-charcoal hover:border-accent transition-colors duration-150 font-body text-sm font-semibold"
                     aria-label={`Jump to terms beginning with ${L}`}
                   >
                     {L}
@@ -254,14 +254,14 @@ export default function PalletTerminologyGlossaryPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h2 className="font-display text-2xl text-white">
+            <h2 className="font-display text-2xl text-charcoal">
               Term you can&apos;t find here?
             </h2>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               Ask us — we&apos;ll answer directly and add it to the glossary.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Ask a question →
           </Button>
         </div>

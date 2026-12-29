@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: 'https://www.ceypall.com/pallets-for-spice-export',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: 'Pallets for Spice & Cinnamon Export Sri Lanka | CeyPall',
     description:
       'ISPM 15 certified pallets for spice exporters. Low moisture, food-safe, IPPC stamped, treatment certificates.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -260,7 +260,7 @@ export default function PalletsForSpiceExportPage() {
                   <h3 className="font-display text-base font-semibold text-cream mb-2">
                     {market}
                   </h3>
-                  <p className="font-body text-xs text-cream/50">{notes}</p>
+                  <p className="font-body text-xs text-cream/60">{notes}</p>
                 </div>
               ))}
             </div>
@@ -349,12 +349,12 @@ export default function PalletsForSpiceExportPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Need pallets for spice or cinnamon export?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Need pallets for spice or cinnamon export?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               ISPM 15 certified, kiln-dried below 15% MC, delivered to spice-producing regions.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote &rarr;
           </Button>
         </div>

@@ -8,20 +8,20 @@ import { FaqSection } from '@/components/ui/FaqSection'
 import { Button } from '@/components/ui/Button'
 
 export const metadata: Metadata = {
-  title: 'Wooden vs Plastic Pallets in Sri Lanka — Which to Choose',
+  title: 'Wooden vs Plastic Pallets in Sri Lanka',
   description:
     'An honest comparison of wooden vs plastic pallets for Sri Lankan exporters — cost, hygiene, ISPM 15 export compliance, repairability, and when plastic wins',
   alternates: {
     canonical: 'https://www.ceypall.com/wooden-vs-plastic-pallets-sri-lanka',
   },
   openGraph: {
-    title: 'Wooden vs Plastic Pallets in Sri Lanka — Which to Choose | CeyPall',
+    title: 'Wooden vs Plastic Pallets in Sri Lanka | CeyPall',
     description:
       'Cost, hygiene, ISPM 15 export compliance, repairability, and when plastic is genuinely the better choice — a balanced comparison for Sri Lankan exporters and warehouses.',
     url: 'https://www.ceypall.com/wooden-vs-plastic-pallets-sri-lanka',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -30,10 +30,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Wooden vs Plastic Pallets in Sri Lanka — Which to Choose | CeyPall',
+    title: 'Wooden vs Plastic Pallets in Sri Lanka | CeyPall',
     description:
       'A balanced comparison of wooden and plastic pallets for Sri Lankan exporters — cost, hygiene, export compliance, and when plastic wins.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -198,12 +198,12 @@ export default function WoodenVsPlasticPalletsPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h2 className="font-display text-2xl text-white">Need certified wooden pallets?</h2>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h2 className="font-display text-2xl text-charcoal">Need certified wooden pallets?</h2>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               ISPM 15 heat-treated, IPPC-stamped, delivered island-wide across Sri Lanka.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

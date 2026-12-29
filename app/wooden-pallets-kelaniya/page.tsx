@@ -18,21 +18,20 @@ export const metadata: Metadata = {
     title: 'Wooden Pallets — Kelaniya | CeyPall',
     description: 'ISPM 15 heat-treated pallets for factories, warehouses and exporters along the Kelaniya–Kiribathgoda manufacturing corridor.',
     url: 'https://www.ceypall.com/wooden-pallets-kelaniya',
-    images: [{ url: '/OPENGIMAGE.jpg', width: 1200, height: 630, alt: 'CeyPall pallets for Kelaniya manufacturers' }],
+    images: [{ url: '/opengimage.jpg', width: 1200, height: 630, alt: 'CeyPall pallets for Kelaniya manufacturers' }],
   },
-  twitter: { description: 'ISPM 15 pallets for Kelaniya — heat-treated, IPPC-stamped, delivered on schedule.', images: ['/OPENGIMAGE.jpg'] },
+  twitter: { description: 'ISPM 15 pallets for Kelaniya — heat-treated, IPPC-stamped, delivered on schedule.', images: ['/opengimage.jpg'] },
 }
 
 const localBusinessJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': 'https://www.ceypall.com/#business',
-  name: 'CeyPall (Pvt) Ltd',
+  '@type': 'Service',
+  '@id': 'https://www.ceypall.com/wooden-pallets-kelaniya#service',
+  name: 'ISPM 15 wooden pallet supply — Kelaniya',
+  serviceType: 'Wooden pallet manufacturing and supply',
+  provider: { '@id': 'https://www.ceypall.com/#local-business' },
   description: 'ISPM 15 wooden pallet manufacturer serving factories, exporters and warehouses in Kelaniya, Kiribathgoda and along the Kandy Road (A1) belt.',
   url: 'https://www.ceypall.com/wooden-pallets-kelaniya',
-  telephone: ['+94714711417', '+94769494944', '+94312277752'],
-  email: 'office@ceypall.com',
-  address: { '@type': 'PostalAddress', streetAddress: '1088, Colombo Road, Daluwakotuwa', addressLocality: 'Kochchikade', postalCode: '11540', addressCountry: 'LK' },
   areaServed: [
     { '@type': 'City', name: 'Kelaniya' },
     { '@type': 'City', name: 'Kiribathgoda' },
@@ -106,7 +105,7 @@ export default function WoodenPalletsKelaniyaPage() {
             </FadeUp>
             <FadeUp delay={0.12}>
               <div className="aspect-[4/3] relative overflow-hidden">
-                <Image src="/Storage.png" alt="ISPM 15 pallets loaded for Kelaniya manufacturers" fill className="object-cover" priority />
+                <Image src="/storage.png" alt="ISPM 15 pallets loaded for Kelaniya manufacturers" fill className="object-cover" priority />
               </div>
             </FadeUp>
           </div>
@@ -158,7 +157,7 @@ export default function WoodenPalletsKelaniyaPage() {
       <LocalDetails {...{
         "city": "Kelaniya",
         "shipping": [
-          "Kelaniya is on the north bank of the Kelani River, roughly 10 km from Colombo Port, and sits on the Colombo–Kandy Road (A1) next to the Biyagama EPZ. Most containers loaded here are trucked the short distance to the port.",
+          "Kelaniya is on the north bank of the Kelani River, roughly 10 km from Colombo Port, and sits on the Colombo–Kandy Road (A1), a short drive from the Biyagama EPZ. Most containers loaded here are trucked the short distance to the port.",
           "With the port this close, the tight window is usually between pallet delivery and container stuffing. We schedule deliveries to your loading date so pallets do not sit in open yards picking up moisture before they are used."
         ],
         "nearby": [
@@ -198,12 +197,12 @@ export default function WoodenPalletsKelaniyaPage() {
         <div className="container-content">
           <FadeUp>
             <div className="max-w-2xl mx-auto text-center">
-              <h2 className="font-display text-display-md text-white">Order Pallets in Kelaniya</h2>
-              <span className="block w-10 h-0.5 bg-white/40 mt-4 mb-5 mx-auto" />
-              <p className="font-body text-base text-white/80 leading-relaxed mb-8">ISPM 15 heat-treated pallets — delivered on schedule to Kelaniya and the Kandy Road belt.</p>
+              <h2 className="font-display text-display-md text-charcoal">Order Pallets in Kelaniya</h2>
+              <span className="block w-10 h-0.5 bg-charcoal/40 mt-4 mb-5 mx-auto" />
+              <p className="font-body text-base text-charcoal/90 leading-relaxed mb-8">ISPM 15 heat-treated pallets — delivered on schedule to Kelaniya and the Kandy Road belt.</p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Button href="/contact" variant="outline-light" size="lg">Request a quotation →</Button>
-                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-white/90 hover:text-white transition-colors duration-200">
+                <Button href="/contact" variant="outline-dark" size="lg">Request a quotation →</Button>
+                <a href="tel:+94714711417" className="inline-flex items-center gap-2 font-body font-semibold text-base text-charcoal/90 hover:text-charcoal transition-colors duration-200">
                   <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M3 2h3l1 3-1.5 1.5c.9 1.8 2.2 3.1 4 4L11 9l3 1v3a1 1 0 01-1 1C5.4 14 2 10.6 2 3a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   071 471 1417
                 </a>

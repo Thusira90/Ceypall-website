@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   twitter: {
     description:
       'CeyPall supplies heat-treated, IPPC-stamped export pallets to BOI companies and exporters in the Katunayake Free Trade Zone and Seeduwa area. ISPM 15 certified. Treatment certificate included.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
   openGraph: {
     title: 'ISPM 15 Wooden Pallets — Katunayake FTZ & Seeduwa | CeyPall (Pvt) Ltd',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: 'https://www.ceypall.com/wooden-pallets-katunayake',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -37,21 +37,14 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': 'https://www.ceypall.com/#business',
-  name: 'CeyPall (Pvt) Ltd',
+  '@type': 'Service',
+  '@id': 'https://www.ceypall.com/wooden-pallets-katunayake#service',
+  name: 'ISPM 15 wooden pallet supply — Katunayake',
+  serviceType: 'Wooden pallet manufacturing and supply',
+  provider: { '@id': 'https://www.ceypall.com/#local-business' },
   description:
     'ISPM 15 certified wooden pallet manufacturer supplying heat-treated export pallets to the Katunayake Free Trade Zone and Seeduwa area.',
   url: 'https://www.ceypall.com/wooden-pallets-katunayake',
-  telephone: ['+94714711417', '+94769494944', '+94312277752'],
-  email: 'office@ceypall.com',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '1088, Colombo Road, Daluwakotuwa',
-    addressLocality: 'Kochchikade',
-    postalCode: '11540',
-    addressCountry: 'LK',
-  },
   areaServed: [
     { '@type': 'City', name: 'Katunayake' },
     { '@type': 'Place', name: 'Katunayake Free Trade Zone' },
@@ -490,14 +483,14 @@ export default function KatunayakePage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h2 className="font-display text-2xl text-white">
+            <h2 className="font-display text-2xl text-charcoal">
               Need pallets delivered to Katunayake?
             </h2>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               Send us your size, quantity, and required date — we&apos;ll confirm quickly.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

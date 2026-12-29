@@ -1,32 +1,41 @@
 import type { Metadata } from 'next'
-import { Playfair_Display, DM_Sans, Nunito } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { Nav } from '@/components/layout/Nav'
 import { Footer } from '@/components/layout/Footer'
+import { HideOnLanding } from '@/components/layout/HideOnLanding'
 import { ConversionTracker } from '@/components/analytics/ConversionTracker'
 import { Analytics } from '@/components/analytics/Analytics'
 import { MetaPixel } from '@/components/analytics/MetaPixel'
 import { ConsentBanner } from '@/components/analytics/ConsentBanner'
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
+// Fonts are bundled in app/fonts (SIL Open Font License, see OFL-*.txt) rather
+// than fetched from Google Fonts at build time: that fetch failed on Vercel
+// more than once and silently kept the old site live. Variable fonts cover
+// every weight the old Google config loaded (Playfair 400-700, DM Sans
+// 300-700); Nunito is only used at 900 for the wordmark.
+const playfair = localFont({
+  src: './fonts/playfair-display-latin-wght-normal.woff2',
   variable: '--font-display',
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: '400 900',
+  style: 'normal',
 })
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
+const dmSans = localFont({
+  src: './fonts/dm-sans-latin-wght-normal.woff2',
   variable: '--font-body',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: '100 1000',
+  style: 'normal',
 })
 
-const nunito = Nunito({
-  subsets: ['latin'],
+const nunito = localFont({
+  src: './fonts/nunito-latin-900-normal.woff2',
   variable: '--font-logo',
   display: 'swap',
-  weight: ['900'],
+  weight: '900',
+  style: 'normal',
 })
 
 export const metadata: Metadata = {
@@ -76,7 +85,7 @@ export const metadata: Metadata = {
       'CeyPall manufactures heat-treated, IPPC-stamped wooden pallets for export and storage. ISPM 15 certified. Custom sizes. Island-wide delivery across Sri Lanka.',
     images: [
       {
-        url: '/OPENGIMAGE.jpg',
+        url: '/opengimage.jpg',
         width: 1200,
         height: 630,
         alt: 'CeyPall — ISPM 15 certified wooden pallets, Sri Lanka',
@@ -88,7 +97,7 @@ export const metadata: Metadata = {
     title: 'CeyPall (Pvt) Ltd — ISPM 15 Certified Wooden Pallets, Sri Lanka',
     description:
       'Heat-treated, IPPC-stamped wooden pallets for Sri Lankan exporters. Custom sizes, island-wide delivery, ISPM 15 compliant.',
-    images: ['/OPENGIMAGE.jpg'],
+    images: ['/opengimage.jpg'],
   },
 }
 
@@ -141,7 +150,7 @@ export default function RootLayout({
         description:
           "Sri Lanka's dedicated export pallet manufacturer. ISPM 15 certified, IPPC-stamped heat treated wooden pallets for exporters island-wide.",
         url: 'https://www.ceypall.com',
-        telephone: ['+94312277752', '+94714711417', '+94769494944'],
+        telephone: '+94714711417',
         email: 'office@ceypall.com',
         address: {
           '@type': 'PostalAddress',
@@ -219,15 +228,19 @@ export default function RootLayout({
         <MetaPixel />
         <ConversionTracker />
         <ConsentBanner />
-        <Nav />
+        <HideOnLanding>
+          <Nav />
+        </HideOnLanding>
         <main className="flex-1 pt-[72px]">{children}</main>
-        <Footer />
+        <HideOnLanding>
+          <Footer />
+        </HideOnLanding>
 
         <a
           href="https://wa.me/94714711417?text=Hi%20CeyPall%2C%20I%20need%20a%20pallet%20quote.%20What%20information%20do%20you%20need%20from%20me%3F"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
+          aria-label="Chat with us on WhatsApp"
           className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#25D366] hover:bg-[#20BA5A] text-white text-sm font-semibold px-4 py-3 shadow-lg transition-all duration-200 hover:scale-105"
           style={{ borderRadius: '50px' }}
         >
