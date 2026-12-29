@@ -6,16 +6,16 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 
 export const metadata: Metadata = {
-  title: 'Wooden Pallet Prices Sri Lanka — Rs 2,500 to Rs 8,500',
+  title: 'Wooden Pallet Prices Sri Lanka: Rs 2,500–8,500',
   description:
-    'Wooden pallet prices in Sri Lanka range from Rs 2,500 to Rs 8,500 per pallet, depending on size, treatment (HT or VPI), volume and delivery. Get a CeyPall quote.',
+    'Wooden pallet prices in Sri Lanka run from Rs 2,500 to Rs 8,500 per pallet, depending on size, treatment (HT or VPI), volume and delivery. Get a CeyPall quote.',
   twitter: {
     description:
       'Wooden pallet prices in Sri Lanka range from Rs 2,500 to Rs 8,500 per pallet, depending on size, treatment, volume and delivery. Get a quote from CeyPall.',
     images: ['/opengimage.jpg'],
   },
   openGraph: {
-    title: 'Wooden Pallet Prices Sri Lanka — Rs 2,500 to Rs 8,500 | CeyPall (Pvt) Ltd',
+    title: 'Wooden Pallet Prices Sri Lanka: Rs 2,500–8,500 | CeyPall (Pvt) Ltd',
     description:
       'Wooden pallet prices in Sri Lanka range from Rs 2,500 to Rs 8,500 per pallet, depending on size, treatment, volume and delivery. Get a quote from CeyPall.',
     url: 'https://www.ceypall.com/pallet-pricing-sri-lanka',

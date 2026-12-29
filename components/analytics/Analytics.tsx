@@ -4,7 +4,10 @@ import Script from 'next/script'
 import { useEffect, useState } from 'react'
 import { syncInternalFlagFromUrl, isInternalDevice } from '@/lib/internalTraffic'
 
-// GA4 + Google Ads tags. Loaded ONLY on the canonical production host.
+// GA4 + Google Ads tags. Loaded ONLY on the canonical production host, and
+// with lazyOnload so ~1.5 s of tag script runs after the page is usable.
+// Events fired earlier queue in dataLayer (gtag stub in layout.tsx) and send
+// once the tag loads.
 //
 // Why not gate on NODE_ENV: on Vercel, preview deployments also build with
 // NODE_ENV === 'production', so a NODE_ENV gate lets the production GA tag fire
@@ -38,9 +41,9 @@ export function Analytics() {
     <>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
-      <Script id="google-analytics-tag" strategy="afterInteractive">
+      <Script id="google-analytics-tag" strategy="lazyOnload">
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}

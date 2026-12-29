@@ -140,7 +140,7 @@ Only heat treatment providers registered with the National Plant Quarantine Serv
   },
   {
     slug: "why-sri-lankan-exporters-need-ippc-certified-pallets",
-    title: "Why Sri Lankan Exporters Need IPPC-Certified Pallets",
+    title: "Why Sri Lankan Exporters Need IPPC Pallets",
     date: "2026-05-20",
     lastUpdated: "2026-07-01",
     description:
@@ -234,7 +234,7 @@ It can be re-treated at your expense, held in quarantine with storage fees, or h
     date: "2026-05-22",
     lastUpdated: "2026-07-01",
     description:
-      "Using the wrong pallet dimensions causes problems at the port, in the container, and at the destination warehouse. A guide to standard pallet sizes in international trade.",
+      "The wrong pallet size causes problems at the port, in the container and at the destination warehouse. A guide to standard pallet sizes in international trade.",
     content: `
 The most common export pallet size used by Sri Lankan exporters is 1200×1000mm, followed by 1200×800mm for European markets and 1100×1100mm for Asian and Australian destinations. Using the wrong size wastes container space and can cause loading problems at the destination warehouse.
 
@@ -417,7 +417,7 @@ Heat treatment (HT). It leaves no chemical residue and is accepted in every ISPM
     date: "2026-05-26",
     lastUpdated: "2026-07-01",
     description:
-      "The IPPC stamp on a wooden pallet contains several pieces of information — but many exporters don't know how to read it. Here's exactly what each part of the mark means.",
+      "The IPPC stamp on a wooden pallet carries several pieces of information, but many exporters can't read it. Here is what each part of the mark means.",
     content: `
 The IPPC stamp on a wooden pallet contains four pieces of information: the IPPC wheat sheaf logo, the two-letter country code (LK for Sri Lanka), the treatment provider's registration number assigned by the national plant protection authority, and the treatment code (HT for heat treatment). Customs officers worldwide are trained to verify each component.
 
@@ -516,8 +516,8 @@ The mark is typically applied to at least two opposite sides of the pallet so it
   },
   {
     slug: "vacuum-pressure-impregnated-vs-heat-treated-pallets",
-    title: "Vacuum Pressure Impregnated vs Heat-Treated Pallets: Which Do You Need?",
-    seoTitle: "Vacuum Pressure Impregnated vs Heat-Treated Pallets",
+    title: "VPI vs Heat-Treated Pallets: Which to Use: Which Do You Need?",
+    seoTitle: "VPI vs Heat-Treated Pallets: Which to Use",
     date: "2026-05-28",
     description:
       "CeyPall offers heat-treated pallets for export and vacuum pressure impregnated pallets for long-term storage. Here's how to choose the right one for your needs.",
@@ -631,10 +631,10 @@ A Boron Borax solution is forced deep into the wood under pressures of up to 10 
   {
     slug: "why-shipments-get-rejected-customs-pallet-issues",
     title: "5 Pallet-Related Reasons Sri Lankan Export Shipments Get Rejected at Customs",
-    seoTitle: "5 Pallet Reasons Export Shipments Get Rejected at Customs",
+    seoTitle: "5 Pallet Reasons Shipments Get Rejected at Customs",
     date: "2026-05-30",
     description:
-      "Many customs rejections come from avoidable pallet compliance issues. Here are the five most common pallet-related reasons Sri Lankan shipments get stopped abroad.",
+      "Many customs rejections come from avoidable pallet issues. The five most common pallet-related reasons Sri Lankan shipments get stopped abroad.",
     content: `
 The five most common pallet-related reasons Sri Lankan export shipments get rejected at customs are: missing or invalid IPPC stamp, damaged or repaired pallets that were not re-treated, bark remaining on the timber, using a non-registered treatment provider, and pallet components replaced after treatment without re-stamping.
 
@@ -716,7 +716,7 @@ Many customs authorities, particularly in the EU and Australia, ask for a treatm
   },
   {
     slug: "how-to-choose-pallet-supplier-sri-lanka",
-    title: "How to Choose the Right Pallet Supplier in Sri Lanka",
+    title: "How to Choose a Pallet Supplier in Sri Lanka",
     date: "2026-06-01",
     description:
       "Not every pallet manufacturer in Sri Lanka is IPPC-registered or ISPM 15-capable. Here's what to look for — and the questions to ask before placing an order.",
@@ -915,10 +915,10 @@ Many do, particularly in Europe and the Middle East. The certificate confirms tr
   },
   {
     slug: "pallet-requirements-exporting-to-eu-from-sri-lanka",
-    title: "Pallet Requirements for Exporting to the EU from Sri Lanka",
+    title: "EU Pallet Requirements for Sri Lankan Exporters",
     date: "2026-06-01",
     description:
-      "The EU has some of the world's strictest wooden packaging rules. Here's what Sri Lankan exporters need to ensure their pallets are EU-compliant before a shipment leaves.",
+      "The EU has some of the world's strictest wooden packaging rules. What Sri Lankan exporters need to check so their pallets are EU-compliant before shipping.",
     content: `
 To export goods to the European Union from Sri Lanka, all wooden pallets must be ISPM 15 compliant — heat treated to 56°C core temperature for a minimum of 30 minutes and stamped with a valid IPPC mark. The EU enforces this at every port of entry with no exceptions.
 
@@ -1014,7 +1014,7 @@ The cost of re-treatment, storage and possible destruction falls on the importer
     date: "2026-06-30",
     lastUpdated: "2026-09-05",
     description:
-      "Sri Lanka's export packaging rules are tightening as phytosanitary enforcement intensifies. What exporters need to know about wooden packaging compliance in 2026.",
+      "Sri Lanka's export packaging rules are tightening as phytosanitary checks intensify. What exporters need to know about wooden packaging compliance in 2026.",
     content: `
 Sri Lanka's export packaging regulations require all wooden packaging materials — pallets, crates, dunnage, and skids — used in international shipments to be ISPM 15 compliant, heat treated to 56°C core temperature for 30 minutes, and stamped with a valid IPPC mark. In 2026, enforcement at destination ports is stricter than ever.
 
@@ -1158,10 +1158,10 @@ The exporter. Most freight forwarders do not inspect pallets, and if a shipment 
   },
   {
     slug: "pallet-moisture-content-guide-exporters",
-    title: "Pallet Moisture Content: Why It Matters and How to Check It",
+    title: "Pallet Moisture Content: Why It Matters",
     date: "2026-07-03",
     description:
-      "High moisture in pallet wood can damage cargo in ocean transit. How moisture content affects your shipment, what levels are safe, and how to measure it before loading.",
+      "High moisture in pallet wood can damage cargo at sea. How moisture content affects your shipment, what levels are safe, and how to measure it before loading.",
     content: `
 Pallet moisture content (MC) should be below 15% for export shipments. Wood above 19% MC can release enough moisture inside a sealed shipping container to cause condensation, mould growth, and cargo damage — a problem known as "container rain" that costs exporters thousands of dollars per incident.
 
@@ -1419,10 +1419,10 @@ The recommended maximum stack height is 15 pallets for standard construction.
   {
     slug: "how-to-store-heat-treated-export-pallets",
     title: "How to Store Heat-Treated (ISPM 15) Export Pallets",
-    seoTitle: "How to Store Heat-Treated ISPM 15 Pallets — 6 Rules",
+    seoTitle: "How to Store ISPM 15 Pallets — 6 Rules",
     date: "2026-07-29",
     description:
-      "6 rules for storing ISPM 15 heat-treated pallets so they stay export-compliant: under cover, off the ground, dry, ventilated, away from raw timber, stamp protected.",
+      "6 rules to keep ISPM 15 heat-treated pallets export-compliant in storage: covered, off the ground, dry, ventilated, away from raw timber, stamp protected.",
     content: `
 To keep ISPM 15 heat-treated pallets export-compliant, store them under cover, off the ground, and physically separated from raw timber, bark and sawdust. Keep them dry and ventilated, stack them squarely, rotate stock oldest-first, and protect the IPPC mark from damage — so each pallet ships in the pest-free, dry, correctly-marked condition it left the kiln in.
 
@@ -1606,7 +1606,7 @@ Tell us the load, dimensions and destination and we will confirm the right entry
     seoTitle: "Block Pallet vs Stringer Pallet — CeyPall Guide",
     date: "2026-08-20",
     description:
-      "Block and stringer pallets look similar but handle differently. Here's what changes between them, when each design wins, and what Sri Lankan exporters should ask for.",
+      "Block and stringer pallets look similar but handle differently. What changes between them, when each design wins, and what Sri Lankan exporters should ask for.",
     content: `
 Wooden pallets are built in one of two structural styles: **block** or **stringer**. Both work; they solve slightly different problems.
 
@@ -1672,7 +1672,8 @@ Neither design is "better" in isolation. Stringer pallets are the everyday workh
     title: "How Many Pallets Fit in a 20ft or 40ft Container?",
     seoTitle: "How Many Pallets Fit in a Container? 20ft & 40ft",
     date: "2026-08-20",
-    lastUpdated: "2026-09-05",
+    // Figures revised 2026-12-28 to allow 50 mm loading clearance.
+    lastUpdated: "2026-12-28",
     description:
       "Single-layer pallet counts for standard, Euro and Asia-Pacific sizes in 20ft, 40ft and 40ft high-cube containers — plus what changes when you stack.",
     content: `
@@ -1741,7 +1742,7 @@ The container calculator gives you the mathematical answer. The real answer incl
     seoTitle: "Can Heat-Treated Pallets Be Stored Outside?",
     date: "2026-08-18",
     description:
-      "Short answer: no — ISPM 15 heat-treated pallets should not be stored uncovered outdoors. Here is why, how long is safe, and what happens to compliance if you do.",
+      "Short answer: no. ISPM 15 heat-treated pallets should not be stored uncovered outdoors. Here is why, how long is safe, and what it does to compliance.",
     content: `
 Heat-treated (ISPM 15) pallets should **not** be stored outdoors uncovered. Heat treatment kills existing pests but does not seal the wood — pallets left in the open re-absorb moisture within days in humid climates, can be re-infested by insects laying eggs in the timber, and risk having their IPPC stamp become illegible from rain and UV exposure. All three outcomes can turn a compliant pallet into a non-compliant one before it reaches the container.
 
@@ -1844,7 +1845,7 @@ CeyPall (Pvt) Ltd manufactures NPQS-registered ISPM 15 heat-treated pallets in K
     seoTitle: "Are All CHEP Pallets Heat Treated?",
     date: "2026-08-19",
     description:
-      "Not all CHEP pallets are heat-treated to ISPM 15. Here is which CHEP pallets carry the HT stamp, which ones do not, and what that means for Sri Lankan exporters.",
+      "Not all CHEP pallets are heat-treated to ISPM 15. Which CHEP pallets carry the HT stamp, which do not, and what that means for Sri Lankan exporters.",
     content: `
 **Most wooden CHEP pallets are heat-treated to ISPM 15 and carry the HT-branded IPPC stamp** — but not every CHEP pallet in circulation is. CHEP also operates a large plastic-pallet pool (which is not subject to ISPM 15 at all) and, in some markets, wooden pallets in its domestic-only pool that are not exported and therefore may not be HT-marked. If you plan to put your goods on a CHEP pallet for an international shipment, always check the pallet itself for a legible IPPC mark ending in **HT** before loading.
 

@@ -260,7 +260,7 @@ export default function PalletsForSpiceExportPage() {
                   <h3 className="font-display text-base font-semibold text-cream mb-2">
                     {market}
                   </h3>
-                  <p className="font-body text-xs text-cream/50">{notes}</p>
+                  <p className="font-body text-xs text-cream/60">{notes}</p>
                 </div>
               ))}
             </div>

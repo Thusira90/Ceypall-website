@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-
-const STORAGE_KEY = 'ceypall_consent'
+import Link from 'next/link'
+import { CONSENT_EVENT, CONSENT_STORAGE_KEY as STORAGE_KEY } from '@/lib/consent'
 
 export function ConsentBanner() {
   const [visible, setVisible] = useState(false)
@@ -28,6 +28,7 @@ export function ConsentBanner() {
         analytics_storage: choice,
       } as never)
     }
+    window.dispatchEvent(new Event(CONSENT_EVENT))
     setVisible(false)
   }
 
@@ -42,7 +43,11 @@ export function ConsentBanner() {
     >
       <p className="font-body text-sm text-charcoal leading-relaxed">
         We use cookies to measure site traffic and improve your experience. You can accept or
-        decline analytics and advertising cookies.
+        decline analytics and advertising cookies. See our{' '}
+        <Link href="/privacy" className="underline underline-offset-2">
+          privacy policy
+        </Link>
+        .
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <button

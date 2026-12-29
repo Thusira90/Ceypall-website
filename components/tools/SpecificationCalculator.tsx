@@ -214,7 +214,7 @@ export function SpecificationCalculator() {
           >
             Confirm this spec with CeyPall →
           </Link>
-          <p className="font-body text-xs text-cream/50 mt-3">
+          <p className="font-body text-xs text-cream/60 mt-3">
             Indicative recommendation only. Final specification is confirmed by our engineering team against your exact cargo and handling profile.
           </p>
         </div>

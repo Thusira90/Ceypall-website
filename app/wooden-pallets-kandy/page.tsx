@@ -11,7 +11,7 @@ import { SchemaScript } from '@/components/ui/SchemaScript'
 export const metadata: Metadata = {
   title: 'Wooden Pallets Kandy | ISPM 15 Export Pallets',
   description:
-    'ISPM 15 heat-treated wooden pallets delivered to Kandy, Matale, Peradeniya and the Central Province tea and spice export belt. IPPC-stamped, certificate included.',
+    'ISPM 15 heat-treated pallets delivered to Kandy, Matale, Peradeniya and the Central Province tea and spice export belt. IPPC-stamped, certificate included.',
   alternates: { canonical: 'https://www.ceypall.com/wooden-pallets-kandy' },
   openGraph: {
     title: 'Wooden Pallets — Kandy | CeyPall',

@@ -7,9 +7,10 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
-  title: 'Export Pallets Sri Lanka | ISPM 15 Export Pallet Manufacturer',
+  title: 'Export Pallet Manufacturer Sri Lanka | ISPM 15',
   description:
     'CeyPall is Sri Lanka\'s dedicated export pallet manufacturer — ISPM 15 certified, IPPC-stamped heat treated pallets for tea, apparel, coconut, and rubber.',
   twitter: {
@@ -571,7 +572,7 @@ export default function ExportPalletManufacturerPage() {
                     { label: 'Incorporated', value: '2025' },
                   ].map(({ label, value }) => (
                     <li key={label} className="flex flex-col gap-1 border-b border-cream/10 pb-5 last:border-0 last:pb-0">
-                      <span className="font-body text-xs text-cream/50 uppercase tracking-wider">{label}</span>
+                      <span className="font-body text-xs text-cream/60 uppercase tracking-wider">{label}</span>
                       <span className="font-body text-sm font-semibold text-cream/90">{value}</span>
                     </li>
                   ))}
@@ -837,7 +838,7 @@ export default function ExportPalletManufacturerPage() {
                     },
                   ].map(({ label, value }) => (
                     <li key={label} className="flex flex-col gap-1 border-b border-cream/10 pb-6 last:border-0 last:pb-0">
-                      <span className="font-body text-xs text-cream/50 uppercase tracking-wider">{label}</span>
+                      <span className="font-body text-xs text-cream/60 uppercase tracking-wider">{label}</span>
                       <span className="font-body text-sm text-cream/85 leading-relaxed">{value}</span>
                     </li>
                   ))}
@@ -933,6 +934,7 @@ export default function ExportPalletManufacturerPage() {
       </section>
 
       {/* ── Related pages ─────────────────────────────────────────────── */}
+      <RelatedArticles slugs={['pallet-requirements-exporting-to-eu-from-sri-lanka', 'why-shipments-get-rejected-customs-pallet-issues', 'are-all-chep-pallets-heat-treated']} />
       <RelatedLinks
         links={[
           { href: '/heat-treated-pallets', title: 'Heat Treated Pallets', description: 'ISPM 15 heat treatment to 56°C, IPPC-stamped and export-ready.' },

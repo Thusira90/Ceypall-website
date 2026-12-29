@@ -7,9 +7,10 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
-  title: 'Custom Wooden Pallets Sri Lanka | Built to Your Spec',
+  title: 'Custom Wooden Pallets Sri Lanka | Built to Spec',
   description:
     'CeyPall builds custom wooden pallets in Sri Lanka to any dimension, load rating and entry type — ISPM 15 heat treated, IPPC stamped for non-standard cargo.',
   twitter: {
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
 const speakableJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Custom Wooden Pallets Sri Lanka | Built to Your Spec',
+  name: 'Custom Wooden Pallets Sri Lanka | Built to Spec',
   url: 'https://www.ceypall.com/custom-wooden-pallets-sri-lanka',
   speakable: {
     '@type': 'SpeakableSpecification',
@@ -427,6 +428,7 @@ export default function CustomWoodenPalletsSriLankaPage() {
       </section>
 
       {/* ── Related pages ─────────────────────────────────────────────── */}
+      <RelatedArticles slugs={['block-pallet-vs-stringer-pallet', 'two-way-vs-four-way-pallets', 'standard-pallet-sizes-sri-lanka']} />
       <RelatedLinks
         links={[
           { href: '/heat-treated-pallets', title: 'Heat Treated Pallets', description: 'ISPM 15 heat treatment to 56°C, IPPC-stamped and export-ready.' },

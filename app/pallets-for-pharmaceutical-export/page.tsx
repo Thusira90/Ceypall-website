@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 
 export const metadata: Metadata = {
-  title: 'Pharmaceutical Pallets Sri Lanka | ISPM 15 GMP-Ready Pallets',
+  title: 'Pharmaceutical Pallets Sri Lanka | ISPM 15',
   description:
     'ISPM 15 heat-treated wooden pallets for Sri Lankan pharmaceutical and healthcare exporters — no chemical preservatives, kiln-dried, IPPC-stamped, GMP-friendly.',
   alternates: { canonical: 'https://www.ceypall.com/pallets-for-pharmaceutical-export' },

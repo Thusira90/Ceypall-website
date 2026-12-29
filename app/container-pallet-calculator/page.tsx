@@ -5,6 +5,7 @@ import { SchemaScript } from '@/components/ui/SchemaScript'
 import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { ContainerCalculator } from '@/components/tools/ContainerCalculator'
 import Link from 'next/link'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 // Single-layer floor capacity by pallet size — rendered as static HTML (below)
 // so answer engines can read the numbers without executing the calculator.
@@ -16,9 +17,9 @@ const capacityRows = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Pallets per Container: 20ft, 40ft & 40HC Calculator',
+  title: 'Pallets per Container: 20ft Holds 9–11, 40ft 20–23',
   description:
-    'How many pallets fit in a container? 9–11 in a 20ft, 20–23 in a 40ft. Free calculator for Standard, Euro and US pallet sizes with an instant floor plan.',
+    'A 20ft container holds 9 standard or 11 Euro pallets; a 40ft holds 20 or 23. Free calculator for Standard, Euro and US pallets, with floor plan and stacking.',
   alternates: {
     canonical: 'https://www.ceypall.com/container-pallet-calculator',
   },
@@ -259,6 +260,7 @@ export default function ContainerPalletCalculatorPage() {
       </section>
 
       {/* CTA */}
+      <RelatedArticles slugs={['how-many-pallets-fit-in-a-container', 'standard-pallet-sizes-sri-lanka', 'two-way-vs-four-way-pallets']} className="section-padding cream-texture" />
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>

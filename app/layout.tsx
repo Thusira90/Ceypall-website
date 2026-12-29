@@ -240,7 +240,7 @@ export default function RootLayout({
           href="https://wa.me/94714711417?text=Hi%20CeyPall%2C%20I%20need%20a%20pallet%20quote.%20What%20information%20do%20you%20need%20from%20me%3F"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
+          aria-label="Chat with us on WhatsApp"
           className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#25D366] hover:bg-[#20BA5A] text-white text-sm font-semibold px-4 py-3 shadow-lg transition-all duration-200 hover:scale-105"
           style={{ borderRadius: '50px' }}
         >

@@ -65,6 +65,7 @@ const staticRoutes: Array<{
   { path: '/heat-treated-pallets',                     changeFrequency: 'monthly', priority: 0.9 },
   { path: '/contact',                                  changeFrequency: 'yearly',  priority: 0.8 },
   { path: '/how-it-works',                             changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/privacy',                                  changeFrequency: 'yearly',  priority: 0.2 },
   { path: '/pallet-pricing-sri-lanka',                 changeFrequency: 'monthly', priority: 0.8 },
   { path: '/wooden-pallets-sri-lanka',                 changeFrequency: 'monthly', priority: 0.8 },
   { path: '/euro-pallets-sri-lanka',                   changeFrequency: 'monthly', priority: 0.8 },

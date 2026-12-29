@@ -196,7 +196,7 @@ export function ContainerCalculator() {
               <p className="font-body text-sm text-cream/70 mt-1">
                 pallets in a {container.label} container
               </p>
-              <p className="font-body text-xs text-cream/50 mt-3">
+              <p className="font-body text-xs text-cream/60 mt-3">
                 Allows {LOADING_CLEARANCE_MM} mm loading clearance on length, width and height.
               </p>
             </div>

@@ -7,14 +7,14 @@ import { SchemaScript } from '@/components/ui/SchemaScript'
 import { Button } from '@/components/ui/Button'
 
 export const metadata: Metadata = {
-  title: 'Knowledge Centre — Export Pallet Guides, Tools & Resources',
+  title: 'Knowledge Centre — Export Pallet Guides & Tools',
   description:
     'Free guides, calculators, and resources for Sri Lankan exporters — ISPM 15 compliance, pallet sizes, container loading, and export packaging rules.',
   alternates: {
     canonical: 'https://www.ceypall.com/knowledge-centre',
   },
   openGraph: {
-    title: 'Knowledge Centre — Export Pallet Guides, Tools & Resources | CeyPall',
+    title: 'Knowledge Centre — Export Pallet Guides & Tools | CeyPall',
     description:
       'Free guides, calculators, and resources for Sri Lankan exporters. ISPM 15 compliance, pallet sizes, container loading, and more.',
     url: 'https://www.ceypall.com/knowledge-centre',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Knowledge Centre — Export Pallet Guides, Tools & Resources | CeyPall',
+    title: 'Knowledge Centre — Export Pallet Guides & Tools | CeyPall',
     description:
       'Free guides, calculators, and resources for Sri Lankan exporters. ISPM 15 compliance, pallet sizes, container loading, and more.',
     images: ['/opengimage.jpg'],

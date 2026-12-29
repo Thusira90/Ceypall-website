@@ -7,11 +7,12 @@ import { AnswerBlock } from '@/components/ui/AnswerBlock'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
+import { RelatedArticles } from '@/components/ui/RelatedArticles'
 
 export const metadata: Metadata = {
   title: 'Pallet Load Capacity — How Much Can a Pallet Hold?',
   description:
-    'Wooden pallet load capacity explained — static, dynamic and racking loads, timber grade, board thickness and stringer design. Engineering guide from CeyPall, Sri Lanka.',
+    'Wooden pallet load capacity explained: static, dynamic and racking loads, timber grade, board thickness and stringer design. An engineering guide from CeyPall.',
   twitter: {
     description:
       'How much weight can a wooden pallet hold? Static vs dynamic vs racking load, and the six factors that set the rating.',
@@ -307,6 +308,7 @@ export default function PalletLoadCapacityPage() {
         </div>
       </section>
 
+      <RelatedArticles slugs={['pallet-storage-handling-best-practices', 'block-pallet-vs-stringer-pallet', 'two-way-vs-four-way-pallets']} />
       <RelatedLinks
         links={[
           { href: '/heavy-duty-pallets-sri-lanka', title: 'Heavy-Duty Pallets', description: 'Load-rated pallets for machinery, drums and dense cargo.' },

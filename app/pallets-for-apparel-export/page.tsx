@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { SchemaScript } from '@/components/ui/SchemaScript'
 
 export const metadata: Metadata = {
-  title: 'Pallets for Apparel Export Sri Lanka | ISPM 15 Certified',
+  title: 'Pallets for Apparel Export Sri Lanka | ISPM 15',
   description:
     'ISPM 15 heat-treated pallets for Sri Lankan apparel exporters. IPPC stamped, treatment certificates included. Delivery to Katunayake, Biyagama & EPZs.',
   alternates: {
@@ -260,7 +260,7 @@ export default function PalletsForApparelExportPage() {
                   <h3 className="font-display text-base font-semibold text-cream mb-2">
                     {market}
                   </h3>
-                  <p className="font-body text-xs text-cream/50">{notes}</p>
+                  <p className="font-body text-xs text-cream/60">{notes}</p>
                 </div>
               ))}
             </div>
