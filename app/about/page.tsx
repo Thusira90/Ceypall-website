@@ -132,9 +132,7 @@ export default function AboutPage() {
                   freight companies and manufacturers across Sri Lanka.
                 </p>
                 <p className="font-body text-sm text-charcoal/70 leading-relaxed mb-5">
-                  Our Kochchikade production team has been making pallets since 2005, so while the
-                  company is new, the people building your pallets are not. Every pallet we produce
-                  is kiln heat treated, IPPC-stamped and individually numbered, so each one can be
+                  Every pallet we produce is kiln heat treated, IPPC-stamped and individually numbered, so each one can be
                   traced back to its manufacturing and treatment batch.
                 </p>
                 <p className="font-body text-sm text-charcoal/70 leading-relaxed">
