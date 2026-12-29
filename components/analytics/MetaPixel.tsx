@@ -2,6 +2,7 @@
 
 import Script from 'next/script'
 import { useEffect, useState } from 'react'
+import { syncInternalFlagFromUrl, isInternalDevice } from '@/lib/internalTraffic'
 
 // Meta Pixel base code. Loads only on the canonical production host so
 // preview deployments and local dev don't pollute the Pixel data (same
@@ -16,6 +17,10 @@ export function MetaPixel() {
 
   useEffect(() => {
     if (!META_PIXEL_ID) return
+    // Staff devices (?internal=on) never load the Pixel: Meta has no
+    // equivalent of GA4's internal-traffic filter.
+    syncInternalFlagFromUrl(window.location.search)
+    if (isInternalDevice()) return
     const isProd =
       process.env.NEXT_PUBLIC_VERCEL_ENV === 'production' &&
       window.location.hostname === PRODUCTION_HOST

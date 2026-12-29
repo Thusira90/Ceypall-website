@@ -2,6 +2,7 @@
 
 import Script from 'next/script'
 import { useEffect, useState } from 'react'
+import { syncInternalFlagFromUrl, isInternalDevice } from '@/lib/internalTraffic'
 
 // GA4 + Google Ads tags. Loaded ONLY on the canonical production host.
 //
@@ -19,8 +20,12 @@ export function Analytics() {
   // Start false so SSR and first client render agree (no hydration mismatch),
   // then enable after mount once we can read the real hostname.
   const [enabled, setEnabled] = useState(false)
+  const [internal, setInternal] = useState(false)
 
   useEffect(() => {
+    // Staff devices opt in with ?internal=on (see lib/internalTraffic.ts).
+    syncInternalFlagFromUrl(window.location.search)
+    setInternal(isInternalDevice())
     const isProd =
       process.env.NEXT_PUBLIC_VERCEL_ENV === 'production' &&
       window.location.hostname === PRODUCTION_HOST
@@ -40,7 +45,7 @@ export function Analytics() {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${GA_MEASUREMENT_ID}');
+          gtag('config', '${GA_MEASUREMENT_ID}'${internal ? ", { traffic_type: 'internal' }" : ''});
           gtag('config', '${GOOGLE_ADS_ID}');
         `}
       </Script>
