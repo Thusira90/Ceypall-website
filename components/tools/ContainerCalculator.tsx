@@ -271,7 +271,7 @@ export function ContainerCalculator() {
                 <Link
                   href={`/contact?${buildQuoteQuery(quote)}#enquiry`}
                   onClick={() => trackCta('quote_form')}
-                  className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-body font-semibold text-sm px-5 py-2.5 transition-colors duration-200"
+                  className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-light text-charcoal font-body font-semibold text-sm px-5 py-2.5 transition-colors duration-200"
                 >
                   Get a quote for these pallets →
                 </Link>

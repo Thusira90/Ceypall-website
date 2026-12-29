@@ -202,7 +202,7 @@ export default function ProductsPage() {
                     className="object-contain p-8 mix-blend-multiply"
                   />
                   <div className="absolute top-4 right-4 bg-accent px-3 py-1.5">
-                    <p className="font-body text-xs font-semibold text-white tracking-wider">IPPC STAMPED</p>
+                    <p className="font-body text-xs font-semibold text-charcoal tracking-wider">IPPC STAMPED</p>
                   </div>
                 </div>
 
@@ -391,12 +391,12 @@ export default function ProductsPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Get a quote for your order</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Get a quote for your order</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               Tell us your size, quantity, and treatment requirements.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

@@ -55,7 +55,7 @@ export default function GetAQuotePage() {
             <div className="flex flex-wrap gap-3 mb-8">
               <a
                 href="tel:+94714711417"
-                className="inline-flex items-center justify-center font-body font-semibold px-6 py-3 text-sm bg-accent hover:bg-accent-hover text-white border-2 border-accent transition-colors"
+                className="inline-flex items-center justify-center font-body font-semibold px-6 py-3 text-sm bg-accent hover:bg-accent-light text-charcoal border-2 border-accent transition-colors"
               >
                 Call 0714 711 417
               </a>

@@ -324,12 +324,12 @@ export default function CaseStudiesPage() {
       <section className="py-16 bg-accent">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Ready to solve your pallet supply challenges?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Ready to solve your pallet supply challenges?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               ISPM 15 compliant, heat treated, IPPC stamped — delivered island-wide.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

@@ -211,12 +211,12 @@ export default function MoistureContentCalculatorPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Need kiln-dried, low-MC pallets?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Need kiln-dried, low-MC pallets?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               All CeyPall pallets are kiln-dried below 15% MC — ISPM 15 certified and IPPC stamped.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Request a quote →
           </Button>
         </div>

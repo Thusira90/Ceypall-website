@@ -285,12 +285,12 @@ export default function WholesalePalletsPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Planning a bulk pallet order?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Planning a bulk pallet order?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               Send us your annual requirement — we&rsquo;ll build a proposal for your operation.
             </p>
           </div>
-          <Button href="/contact" variant="outline-light" size="lg">
+          <Button href="/contact" variant="outline-dark" size="lg">
             Discuss a bulk order →
           </Button>
         </div>

@@ -264,14 +264,14 @@ export default function ContainerPalletCalculatorPage() {
       <section className="bg-accent py-16">
         <div className="container-content flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-display text-2xl text-white">Need pallets for your next container?</h3>
-            <p className="font-body text-sm text-white/80 mt-1">
+            <h3 className="font-display text-2xl text-charcoal">Need pallets for your next container?</h3>
+            <p className="font-body text-sm text-charcoal/90 mt-1">
               ISPM 15 certified, IPPC-stamped, delivered island-wide across Sri Lanka.
             </p>
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 border-2 border-white text-white hover:bg-white hover:text-accent font-body font-semibold text-sm px-6 py-3 transition-colors duration-200 flex-shrink-0"
+            className="inline-flex items-center gap-2 border-2 border-charcoal text-charcoal hover:bg-charcoal hover:text-accent font-body font-semibold text-sm px-6 py-3 transition-colors duration-200 flex-shrink-0"
           >
             Request a quote →
           </Link>
