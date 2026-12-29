@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Playfair_Display, DM_Sans, Nunito } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { Nav } from '@/components/layout/Nav'
 import { Footer } from '@/components/layout/Footer'
@@ -9,25 +9,33 @@ import { Analytics } from '@/components/analytics/Analytics'
 import { MetaPixel } from '@/components/analytics/MetaPixel'
 import { ConsentBanner } from '@/components/analytics/ConsentBanner'
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
+// Fonts are bundled in app/fonts (SIL Open Font License, see OFL-*.txt) rather
+// than fetched from Google Fonts at build time: that fetch failed on Vercel
+// more than once and silently kept the old site live. Variable fonts cover
+// every weight the old Google config loaded (Playfair 400-700, DM Sans
+// 300-700); Nunito is only used at 900 for the wordmark.
+const playfair = localFont({
+  src: './fonts/playfair-display-latin-wght-normal.woff2',
   variable: '--font-display',
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: '400 900',
+  style: 'normal',
 })
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
+const dmSans = localFont({
+  src: './fonts/dm-sans-latin-wght-normal.woff2',
   variable: '--font-body',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: '100 1000',
+  style: 'normal',
 })
 
-const nunito = Nunito({
-  subsets: ['latin'],
+const nunito = localFont({
+  src: './fonts/nunito-latin-900-normal.woff2',
   variable: '--font-logo',
   display: 'swap',
-  weight: ['900'],
+  weight: '900',
+  style: 'normal',
 })
 
 export const metadata: Metadata = {
