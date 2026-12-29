@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-// DRAFT for CeyPall's review. It describes what the site's code actually does
-// (contact form, GA4 and Google Ads under Consent Mode, the Meta Pixel after
-// consent, WhatsApp links). Confirm it with whoever handles enquiries before
-// relying on it; it is not legal advice.
+// Reviewed by CeyPall on 29 December 2026. It describes what the site's code
+// actually does (contact form, GA4 and Google Ads under Consent Mode, the Meta
+// Pixel after consent, WhatsApp links). Update it, and the date below, if any
+// of that changes.
 const UPDATED = '29 December 2026'
 
 export const metadata: Metadata = {
@@ -80,7 +80,10 @@ export default function PrivacyPage() {
             Service providers that run the site and our email (website hosting and email delivery), and the
             analytics and advertising providers named above if you accepted cookies.
           </li>
-          <li>Delivery partners, where needed to deliver your order.</li>
+          <li>
+            We usually deliver with our own vehicles. When we use an outside transport provider, we give them only
+            the name, phone number and address needed to deliver your order.
+          </li>
           <li>Authorities, where the law requires it.</li>
         </ul>
         <p>
@@ -89,8 +92,9 @@ export default function PrivacyPage() {
 
         <H2>How long we keep it</H2>
         <p>
-          We keep enquiry and order details only as long as we need them to deal with your enquiry, maintain our
-          customer relationship and meet our accounting and legal obligations, and then delete them.
+          Enquiries that do not lead to an order are deleted within 6 months. If you place an order, we keep your
+          details for as long as we supply you and as our accounting and legal obligations require, and then
+          delete them.
         </p>
 
         <H2>Your rights</H2>
