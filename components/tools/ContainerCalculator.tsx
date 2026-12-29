@@ -1,78 +1,10 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef } from 'react'
 import Link from 'next/link'
-
-const CONTAINERS = [
-  { label: "20' Standard", lengthMm: 5898, widthMm: 2352, heightMm: 2393, maxPayloadKg: 21770 },
-  { label: "40' Standard", lengthMm: 12032, widthMm: 2352, heightMm: 2393, maxPayloadKg: 26680 },
-  { label: "40' High Cube", lengthMm: 12032, widthMm: 2352, heightMm: 2698, maxPayloadKg: 26460 },
-] as const
-
-const PALLETS = [
-  { label: '1200 x 1000 mm — General Export', lengthMm: 1200, widthMm: 1000 },
-  { label: '1200 x 800 mm — Euro Pallet', lengthMm: 1200, widthMm: 800 },
-  { label: '1219 x 1016 mm — North American (48" x 40")', lengthMm: 1219, widthMm: 1016 },
-  { label: '1100 x 1100 mm — Asia / Pacific', lengthMm: 1100, widthMm: 1100 },
-  { label: 'Custom', lengthMm: 0, widthMm: 0 },
-] as const
-
-interface FloorResult {
-  count: number
-  mainCols: number
-  mainRows: number
-  rotated: boolean
-  gapExtra: number
-  gapSide: 'right' | 'bottom' | 'none'
-  gapCols: number
-  gapRows: number
-}
-
-function fillStrip(stripL: number, stripW: number, pL: number, pW: number): { count: number; cols: number; rows: number } {
-  const a = Math.floor(stripL / pL) * Math.floor(stripW / pW)
-  const b = Math.floor(stripL / pW) * Math.floor(stripW / pL)
-  if (a >= b) return { count: a, cols: Math.floor(stripL / pL), rows: Math.floor(stripW / pW) }
-  return { count: b, cols: Math.floor(stripL / pW), rows: Math.floor(stripW / pL) }
-}
-
-function calcFloorFit(
-  containerL: number, containerW: number,
-  palletL: number, palletW: number,
-): FloorResult {
-  let best: FloorResult = { count: 0, mainCols: 0, mainRows: 0, rotated: false, gapExtra: 0, gapSide: 'none', gapCols: 0, gapRows: 0 }
-
-  for (const rotated of [false, true]) {
-    const pL = rotated ? palletW : palletL
-    const pW = rotated ? palletL : palletW
-
-    const cols = Math.floor(containerL / pL)
-    const rows = Math.floor(containerW / pW)
-    const mainCount = cols * rows
-
-    // Right strip: full container height, remaining width after main columns
-    const rightGapL = containerL - cols * pL
-    const rightFill = fillStrip(rightGapL, containerW, pL, pW)
-
-    // Bottom strip: full container width (main only), remaining height after main rows
-    const bottomGapW = containerW - rows * pW
-    const bottomFill = fillStrip(cols * pL, bottomGapW, pL, pW)
-
-    // Pick the better gap fill
-    let gapExtra = 0, gapSide: 'right' | 'bottom' | 'none' = 'none', gapCols = 0, gapRows = 0
-    if (rightFill.count >= bottomFill.count && rightFill.count > 0) {
-      gapExtra = rightFill.count; gapSide = 'right'; gapCols = rightFill.cols; gapRows = rightFill.rows
-    } else if (bottomFill.count > 0) {
-      gapExtra = bottomFill.count; gapSide = 'bottom'; gapCols = bottomFill.cols; gapRows = bottomFill.rows
-    }
-
-    const total = mainCount + gapExtra
-    if (total > best.count) {
-      best = { count: total, mainCols: cols, mainRows: rows, rotated, gapExtra, gapSide, gapCols, gapRows }
-    }
-  }
-
-  return best
-}
+import { CONTAINERS, PALLETS, LOADING_CLEARANCE_MM, palletsPerLayer, stackLayers as calcStackLayers, usableDims } from '@/lib/containerFit'
+import { buildQuoteQuery, buildWhatsAppUrl, type CalculatorQuote } from '@/lib/calculatorQuote'
+import { trackConversion, CALCULATOR_EVENTS } from '@/lib/analytics'
 
 export function ContainerCalculator() {
   const [containerIdx, setContainerIdx] = useState(0)
@@ -81,6 +13,15 @@ export function ContainerCalculator() {
   const [customW, setCustomW] = useState('')
   const [palletHeightMm, setPalletHeightMm] = useState('150')
   const [cargoHeightMm, setCargoHeightMm] = useState('')
+
+  // calculator_use fires once per page view, on the first input the visitor
+  // changes (the default result alone doesn't count as use).
+  const usedRef = useRef(false)
+  const markUsed = (changed: string) => {
+    if (usedRef.current) return
+    usedRef.current = true
+    trackConversion(CALCULATOR_EVENTS.use, { calculator: 'container', first_input: changed })
+  }
 
   const container = CONTAINERS[containerIdx]
   const palletPreset = PALLETS[palletIdx]
@@ -93,15 +34,36 @@ export function ContainerCalculator() {
 
   const result = useMemo(() => {
     if (palletL <= 0 || palletW <= 0) return null
-    const floor = calcFloorFit(container.lengthMm, container.widthMm, palletL, palletW)
+    const floor = palletsPerLayer(container, palletL, palletW)
     const stackUnitH = palletH + cargoH
-    const stackLayers = cargoH > 0 && stackUnitH > 0 ? Math.floor(container.heightMm / stackUnitH) : 1
+    const stackLayers = calcStackLayers(container, stackUnitH, cargoH > 0)
     const totalPallets = floor.count * stackLayers
     const pL = floor.rotated ? palletW : palletL
     const pW = floor.rotated ? palletL : palletW
 
     return { ...floor, stackLayers, totalPallets, stackUnitH, pL, pW }
   }, [palletL, palletW, palletH, cargoH, container])
+
+  const quote: CalculatorQuote | null = result && result.totalPallets > 0
+    ? {
+        containerIdx,
+        palletL,
+        palletW,
+        total: result.totalPallets,
+        layers: result.stackLayers,
+      }
+    : null
+
+  const trackCta = (cta: 'quote_form' | 'whatsapp') => {
+    if (!quote) return
+    trackConversion(CALCULATOR_EVENTS.ctaClick, {
+      calculator: 'container',
+      cta,
+      container: container.label,
+      pallet_size: `${palletL}x${palletW}`,
+      pallet_count: quote.total,
+    })
+  }
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
@@ -117,7 +79,7 @@ export function ContainerCalculator() {
               <button
                 key={c.label}
                 type="button"
-                onClick={() => setContainerIdx(i)}
+                onClick={() => { setContainerIdx(i); markUsed('container') }}
                 className={`border-2 px-4 py-3 text-left transition-colors duration-150 ${
                   containerIdx === i
                     ? 'border-accent bg-accent/5 text-primary'
@@ -152,7 +114,7 @@ export function ContainerCalculator() {
                   type="radio"
                   name="pallet"
                   checked={palletIdx === i}
-                  onChange={() => setPalletIdx(i)}
+                  onChange={() => { setPalletIdx(i); markUsed('pallet_size') }}
                   className="accent-accent w-4 h-4"
                 />
                 <span className="font-body text-sm text-primary">{p.label}</span>
@@ -167,7 +129,7 @@ export function ContainerCalculator() {
                 <input
                   type="number"
                   value={customL}
-                  onChange={(e) => setCustomL(e.target.value)}
+                  onChange={(e) => { setCustomL(e.target.value); markUsed('custom_size') }}
                   placeholder="e.g. 1200"
                   className="w-full border-2 border-warm-gray px-3 py-2.5 font-body text-sm text-primary focus:border-accent focus:outline-none transition-colors"
                 />
@@ -177,7 +139,7 @@ export function ContainerCalculator() {
                 <input
                   type="number"
                   value={customW}
-                  onChange={(e) => setCustomW(e.target.value)}
+                  onChange={(e) => { setCustomW(e.target.value); markUsed('custom_size') }}
                   placeholder="e.g. 1000"
                   className="w-full border-2 border-warm-gray px-3 py-2.5 font-body text-sm text-primary focus:border-accent focus:outline-none transition-colors"
                 />
@@ -197,7 +159,7 @@ export function ContainerCalculator() {
               <input
                 type="number"
                 value={palletHeightMm}
-                onChange={(e) => setPalletHeightMm(e.target.value)}
+                onChange={(e) => { setPalletHeightMm(e.target.value); markUsed('pallet_height') }}
                 placeholder="150"
                 className="w-full border-2 border-warm-gray px-3 py-2.5 font-body text-sm text-primary focus:border-accent focus:outline-none transition-colors"
               />
@@ -207,7 +169,7 @@ export function ContainerCalculator() {
               <input
                 type="number"
                 value={cargoHeightMm}
-                onChange={(e) => setCargoHeightMm(e.target.value)}
+                onChange={(e) => { setCargoHeightMm(e.target.value); markUsed('cargo_height') }}
                 placeholder="e.g. 1200"
                 className="w-full border-2 border-warm-gray px-3 py-2.5 font-body text-sm text-primary focus:border-accent focus:outline-none transition-colors"
               />
@@ -233,6 +195,9 @@ export function ContainerCalculator() {
               </p>
               <p className="font-body text-sm text-cream/70 mt-1">
                 pallets in a {container.label} container
+              </p>
+              <p className="font-body text-xs text-cream/50 mt-3">
+                Allows {LOADING_CLEARANCE_MM} mm loading clearance on length, width and height.
               </p>
             </div>
 
@@ -279,8 +244,8 @@ export function ContainerCalculator() {
               </p>
               <div className="flex justify-center">
                 <FloorPlanSvg
-                  containerL={container.lengthMm}
-                  containerW={container.widthMm}
+                  containerL={usableDims(container).lengthMm}
+                  containerW={usableDims(container).widthMm}
                   palletL={result.pL}
                   palletW={result.pW}
                   cols={result.mainCols}
@@ -292,21 +257,36 @@ export function ContainerCalculator() {
               </div>
             </div>
 
-            {/* CTA */}
+            {/* CTA: only when the load actually fits (cargo can be too tall to stack). */}
+            {quote && (
             <div className="bg-accent/10 border-2 border-accent/20 p-6">
               <p className="font-body text-sm text-primary font-semibold mb-1">
-                Need pallets for your next shipment?
+                Need {result.totalPallets} pallets for this container?
               </p>
               <p className="font-body text-xs text-charcoal/60 mb-4">
-                CeyPall manufactures all standard sizes with ISPM 15 heat treatment and island-wide delivery.
+                CeyPall makes all standard sizes with ISPM 15 heat treatment and island-wide delivery.
+                We&apos;ll include these details in your enquiry.
               </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-body font-semibold text-sm px-5 py-2.5 transition-colors duration-200"
-              >
-                Get a quote →
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  href={`/contact?${buildQuoteQuery(quote)}#enquiry`}
+                  onClick={() => trackCta('quote_form')}
+                  className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-body font-semibold text-sm px-5 py-2.5 transition-colors duration-200"
+                >
+                  Get a quote for these pallets →
+                </Link>
+                <a
+                  href={buildWhatsAppUrl(quote)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackCta('whatsapp')}
+                  className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20BA5A] text-white font-body font-semibold text-sm px-5 py-2.5 transition-colors duration-200"
+                >
+                  Ask on WhatsApp
+                </a>
+              </div>
             </div>
+            )}
           </div>
         ) : (
           <div className="bg-warm-gray/40 border-2 border-warm-gray p-8 text-center">

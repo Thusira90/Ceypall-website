@@ -50,3 +50,10 @@ export const CONVERSION_EVENTS = {
   formSubmit: 'quote_form_submit',
   outboundClick: 'outbound_click',
 } as const
+
+// Engagement events for the on-site calculators (not key events). Use these
+// to see how many calculator users go on to ask for a quote.
+export const CALCULATOR_EVENTS = {
+  use: 'calculator_use',
+  ctaClick: 'calculator_cta_click',
+} as const
